@@ -1,0 +1,50 @@
+{
+  "name": "onechat-backend",
+  "version": "1.0.0",
+  "description": "One Chat - ระบบจัดการแชทรวมศูนย์ Backend API",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test-db": "node test-connection.js",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "keywords": [
+    "chat",
+    "customer-service",
+    "ai",
+    "thai",
+    "backend",
+    "api",
+    "express",
+    "nodejs"
+  ],
+  "author": "One Chat Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "helmet": "^6.0.0",
+    "morgan": "^1.10.0",
+    "socket.io": "^4.6.0",
+    "dotenv": "^16.3.1",
+    "express-validator": "^7.0.1",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onechat/backend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onechat/backend/issues"
+  },
+  "homepage": "https://github.com/onechat/backend#readme"
+}
+

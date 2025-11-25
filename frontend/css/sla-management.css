@@ -1,0 +1,341 @@
+/* SLA Management System */
+.sla-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--bg-secondary, #2c2c2c);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.sla-indicator.sla-ok {
+    background: rgba(46, 213, 115, 0.2);
+    border-color: #2ed573;
+    color: #2ed573;
+}
+
+.sla-indicator.sla-warning {
+    background: rgba(255, 165, 2, 0.2);
+    border-color: #ffa502;
+    color: #ffa502;
+}
+
+.sla-indicator.sla-danger {
+    background: rgba(255, 71, 87, 0.2);
+    border-color: #ff4757;
+    color: #ff4757;
+}
+
+.sla-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sla-timer-icon {
+    font-size: 1rem;
+}
+
+.sla-time {
+    font-family: 'Courier New', monospace;
+}
+
+.sla-progress-bar {
+    height: 4px;
+    background: var(--bg-primary, #1a1a1a);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    position: relative;
+}
+
+.sla-progress-fill {
+    height: 100%;
+    transition: width 0.3s ease, background 0.3s ease;
+    border-radius: 2px;
+}
+
+.sla-progress-fill.ok {
+    background: #2ed573;
+}
+
+.sla-progress-fill.warning {
+    background: #ffa502;
+}
+
+.sla-progress-fill.danger {
+    background: #ff4757;
+}
+
+/* SLA Settings Panel */
+.sla-settings-panel {
+    background: var(--bg-secondary, #2c2c2c);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.sla-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.sla-settings-header h3 {
+    margin: 0;
+    color: var(--text-primary, #fff);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sla-rule-item {
+    background: var(--bg-primary, #1a1a1a);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.sla-rule-item:hover {
+    border-color: #4a90e2;
+    transform: translateY(-2px);
+}
+
+.sla-rule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.sla-rule-title {
+    font-weight: 600;
+    color: var(--text-primary, #fff);
+    font-size: 1.1rem;
+}
+
+.sla-rule-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.sla-rule-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.sla-rule-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sla-rule-field label {
+    color: var(--text-muted, rgba(255, 255, 255, 0.6));
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sla-rule-field input,
+.sla-rule-field select {
+    padding: 0.75rem;
+    background: var(--bg-secondary, #2c2c2c);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: 8px;
+    color: var(--text-primary, #fff);
+    font-size: 0.9rem;
+}
+
+.sla-rule-field input:focus,
+.sla-rule-field select:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+.sla-time-input-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.sla-time-input-group input {
+    flex: 1;
+}
+
+.sla-time-unit {
+    color: var(--text-muted, rgba(255, 255, 255, 0.6));
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* Chat Item SLA Badge */
+.chat-item-sla {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.chat-item {
+    position: relative;
+}
+
+/* SLA Dashboard */
+.sla-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.sla-stat-card {
+    background: var(--bg-secondary, #2c2c2c);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    transition: all 0.3s ease;
+}
+
+.sla-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.sla-stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.sla-stat-title {
+    color: var(--text-muted, rgba(255, 255, 255, 0.6));
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sla-stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.sla-stat-icon.ok {
+    background: rgba(46, 213, 115, 0.2);
+    color: #2ed573;
+}
+
+.sla-stat-icon.warning {
+    background: rgba(255, 165, 2, 0.2);
+    color: #ffa502;
+}
+
+.sla-stat-icon.danger {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+}
+
+.sla-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary, #fff);
+    margin-bottom: 0.5rem;
+}
+
+.sla-stat-change {
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.sla-stat-change.positive {
+    color: #2ed573;
+}
+
+.sla-stat-change.negative {
+    color: #ff4757;
+}
+
+/* SLA Alert Banner */
+.sla-alert-banner {
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(255, 99, 72, 0.2));
+    border: 1px solid #ff4757;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.sla-alert-icon {
+    font-size: 1.5rem;
+    color: #ff4757;
+}
+
+.sla-alert-content {
+    flex: 1;
+}
+
+.sla-alert-title {
+    font-weight: 600;
+    color: var(--text-primary, #fff);
+    margin-bottom: 0.25rem;
+}
+
+.sla-alert-message {
+    color: var(--text-muted, rgba(255, 255, 255, 0.8));
+    font-size: 0.9rem;
+}
+
+.sla-alert-action {
+    background: #ff4757;
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.sla-alert-action:hover {
+    background: #ff3838;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sla-dashboard {
+        grid-template-columns: 1fr;
+    }
+    
+    .sla-rule-content {
+        grid-template-columns: 1fr;
+    }
+}
+

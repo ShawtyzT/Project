@@ -1,0 +1,48 @@
+/* Border เรืองแสงแบบเรียบๆ - เหมือนรูปที่ 2 */
+/* ไฟแค่กรอบ ไม่วิ่งรอบๆ */
+
+.modern-input .input-wrapper {
+    overflow: visible !important;
+    position: relative !important;
+}
+
+/* Border เรืองแสงแบบเรียบๆ */
+.modern-input .input-wrapper:focus-within {
+    border: 2px solid #4a90e2 !important;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 
+        0 0 10px rgba(74, 144, 226, 0.5),
+        0 0 20px rgba(74, 144, 226, 0.3),
+        inset 0 0 10px rgba(74, 144, 226, 0.1);
+    animation: borderGlow 2s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 10px rgba(74, 144, 226, 0.5),
+            0 0 20px rgba(74, 144, 226, 0.3),
+            inset 0 0 10px rgba(74, 144, 226, 0.1);
+    }
+    50% {
+        box-shadow: 
+            0 0 15px rgba(74, 144, 226, 0.7),
+            0 0 30px rgba(74, 144, 226, 0.5),
+            inset 0 0 15px rgba(74, 144, 226, 0.2);
+    }
+}
+
+/* ลบไฟวิ่งรอบๆ ออก */
+.modern-input .input-wrapper::before,
+.modern-input .input-wrapper::after {
+    display: none;
+}
+
+/* Ensure content is above */
+.modern-input .input-icon,
+.modern-input input,
+.modern-input .floating-label,
+.modern-input .password-toggle {
+    position: relative;
+    z-index: 3 !important;
+}

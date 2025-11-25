@@ -1,0 +1,35 @@
+{
+  "name": "onechat-frontend",
+  "version": "1.0.0",
+  "description": "One Chat - ระบบจัดการแชทรวมศูนย์ Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx live-server --port=3000 --open=index.html",
+    "dev": "npx live-server --port=3000 --open=index.html --watch=.",
+    "build": "echo 'Frontend build completed'",
+    "serve": "npx live-server --port=8080 --open=index.html"
+  },
+  "keywords": [
+    "chat",
+    "customer-service",
+    "ai",
+    "thai",
+    "frontend",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "One Chat Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onechat/frontend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onechat/frontend/issues"
+  },
+  "homepage": "https://github.com/onechat/frontend#readme"
+}

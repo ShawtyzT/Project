@@ -1,0 +1,141 @@
+/* Sentiment Analysis Indicator Styles */
+
+.sentiment-indicator {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    cursor: help;
+}
+
+.message-bubble {
+    position: relative;
+}
+
+.sentiment-indicator[data-sentiment="positive"] {
+    color: #2ed573;
+    background: rgba(46, 213, 115, 0.1);
+}
+
+.sentiment-indicator[data-sentiment="negative"] {
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1);
+}
+
+.sentiment-indicator[data-sentiment="neutral"] {
+    color: #999;
+    background: rgba(153, 153, 153, 0.1);
+}
+
+.sentiment-indicator[data-sentiment="question"] {
+    color: #4a90e2;
+    background: rgba(74, 144, 226, 0.1);
+}
+
+.sentiment-indicator:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Smart Autocomplete Styles */
+
+.smart-autocomplete-container {
+    position: fixed;
+    z-index: 10000;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    display: none;
+    overflow: hidden;
+    animation: slideInUp 0.2s ease;
+    max-height: 300px;
+}
+
+.smart-autocomplete-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.smart-autocomplete-header i {
+    color: var(--accent-primary);
+}
+
+.smart-autocomplete-list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.smart-autocomplete-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+}
+
+.smart-autocomplete-item:hover,
+.smart-autocomplete-item.selected {
+    background: var(--bg-tertiary);
+}
+
+.smart-autocomplete-item.selected {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.smart-autocomplete-item i {
+    color: var(--accent-secondary);
+    font-size: 0.9rem;
+}
+
+.smart-autocomplete-item.selected i {
+    color: white;
+}
+
+.smart-autocomplete-item span {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+.smart-autocomplete-item mark {
+    background: rgba(255, 255, 255, 0.3);
+    color: inherit;
+    padding: 0;
+    border-radius: 2px;
+}
+
+.smart-autocomplete-item.selected mark {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Scrollbar */
+.smart-autocomplete-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.smart-autocomplete-list::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+.smart-autocomplete-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+

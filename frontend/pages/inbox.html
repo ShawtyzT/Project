@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox - One Chat</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/command-palette.css">
+    <link rel="stylesheet" href="../css/enhanced-notifications.css">
+    <link rel="stylesheet" href="../css/sla-management.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>One chat</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ค้นหาแชท..." id="searchInput">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon" id="notificationIcon" onclick="toggleNotificationDropdown()">
+                    <i class="fas fa-comment"></i>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </div>
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown" id="notificationDropdown">
+                    <div class="notification-dropdown-header">
+                        <h3>การแจ้งเตือน</h3>
+                        <button class="notification-clear-btn" onclick="clearAllNotifications()" title="ลบทั้งหมด">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">
+                            <i class="fas fa-bell-slash"></i>
+                            <p>ไม่มีการแจ้งเตือน</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="exit-btn" onclick="handleExit()" title="Exit">
+                    <i class="fas fa-square-arrow-up-right"></i>
+                </button>
+                <div class="user-profile" id="userProfileDropdown">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info-wrapper">
+                    <div class="user-info" id="userInfo">
+                        <span class="username" id="currentUser">Admin1.1</span>
+                        <span class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </span>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" onclick="goToAdmin()">
+                            <i class="fas fa-cog"></i>
+                            <span>Admin Panel</span>
+                        </div>
+                        <div class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </div>
+                        <div class="dropdown-item" onclick="goToSettings()">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <nav class="app-menu" id="appMenu">
+                <a href="dashboard.html" class="menu-logo" title="One Chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span class="menu-label brand">One Chat</span>
+                </a>
+                <div class="menu-divider"></div>
+                <button class="menu-btn active" data-action="inbox" title="Inbox รวม">
+                    <i class="fas fa-inbox"></i>
+                    <span class="menu-label">Inbox รวม</span>
+                </button>
+                <button class="menu-btn" data-action="customer-tags" title="ติดแท็กลูกค้า">
+                    <i class="fas fa-tags"></i>
+                    <span class="menu-label">ติดแท็กลูกค้า</span>
+                </button>
+                <button class="menu-btn" data-action="admin-notes" title="บันทึกโน็ตแอดมิน">
+                    <i class="fas fa-file-heart"></i>
+                    <span class="menu-label">บันทึกโน็ตแอดมิน</span>
+                </button>
+                <button class="menu-btn" data-action="templates" title="ตอบด้วย Template">
+                    <i class="fas fa-file-plus"></i>
+                    <span class="menu-label">ตอบด้วย Template</span>
+                </button>
+                <button class="menu-btn" data-action="customer-data" title="ดูข้อมูลลูกค้า">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="menu-label">ดูข้อมูลลูกค้า</span>
+                </button>
+                <div class="menu-divider"></div>
+                <button class="menu-btn" data-action="team-permissions" title="ระบบสิทธิ์แบ่งทีม">
+                    <i class="fas fa-users-cog"></i>
+                    <span class="menu-label">ระบบสิทธิ์แบ่งทีม</span>
+                </button>
+                <button class="menu-btn" data-action="token-report" title="ออกรายงานการใช้ Token Ai">
+                    <i class="fas fa-cog"></i>
+                    <span class="menu-label">ออกรายงานการใช้ Token Ai</span>
+                </button>
+                <button class="menu-btn" data-action="chat-reports" title="รายงานการตอบแชท">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="menu-label">รายงานการตอบแชท</span>
+                </button>
+                <button class="menu-btn" data-action="conversation-archive" title="บทสนทนาที่เก็บไว้">
+                    <i class="fas fa-archive"></i>
+                    <span class="menu-label">บทสนทนาที่เก็บไว้</span>
+                </button>
+                <button class="menu-btn" data-action="ai-prompts" title="Prompt สำหรับ Ai">
+                    <i class="fas fa-code"></i>
+                    <span class="menu-label">Prompt สำหรับ Ai</span>
+                </button>
+            </nav>
+
+            <!-- Inbox Content -->
+            <div class="inbox-content">
+                <!-- Chat Channels Section -->
+                <div class="chat-channels-section">
+                    <h3>Chat Channels</h3>
+                    <div class="channel-buttons">
+                        <button class="channel-btn all-chats-btn active" data-channel="all" onclick="filterByChannel('all')">
+                            แชททั้งหมด
+                        </button>
+                        <button class="channel-btn" data-channel="facebook" onclick="filterByChannel('facebook')">
+                            Facebook Messenger
+                        </button>
+                        <button class="channel-btn" data-channel="line" onclick="filterByChannel('line')">
+                            Line Official
+                        </button>
+                        <button class="channel-btn add-channel" onclick="addNewChannel()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat List Section -->
+                <div class="chat-list-section">
+                    <div class="chat-list-header">
+                        <button class="back-btn" id="backBtn" style="display: none;" onclick="goBack()">
+                            <i class="fas fa-arrow-left"></i> BACK
+                        </button>
+                        <div class="status-filters" id="statusFilters">
+                            <span class="filter-label">สถานะ</span>
+                            <div class="filter-options">
+                                <button class="filter-btn active" data-status="all" onclick="filterByStatus('all')">
+                                    <span class="filter-dot gray"></span> ALL
+                                </button>
+                                <button class="filter-btn" data-status="new" onclick="filterByStatus('new')">
+                                    <span class="filter-dot red"></span> New
+                                </button>
+                                <button class="filter-btn" data-status="active" onclick="filterByStatus('active')">
+                                    <span class="filter-dot green"></span> Currently in use
+                                </button>
+                                <button class="filter-btn" data-status="completed" onclick="filterByStatus('completed')">
+                                    <span class="filter-dot purple"></span> completed
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-list" id="chatList">
+                        <!-- Chat items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/theme-toggle.js"></script>
+    <script src="../js/keyboard-shortcuts.js"></script>
+    <script src="../js/loading-skeletons.js"></script>
+    <script src="../js/command-palette.js"></script>
+    <script src="../js/enhanced-notifications.js"></script>
+    <script src="../js/sla-management.js"></script>
+    <script>
+        // Inbox specific functionality
+        let currentChannel = 'all';
+        let currentStatus = 'all';
+
+        // Sample chat data
+        const chatData = {
+            all: [
+                { id: 1, name: 'Mr.Jenni', time: '10 นาทีที่แล้ว', status: 'active', channel: 'facebook', color: 'green' },
+                { id: 2, name: 'Jak', time: '10 นาทีที่แล้ว', status: 'active', channel: 'line', color: 'green' },
+                { id: 3, name: 'Panawat Treewanich', time: '1 นาทีที่แล้ว', status: 'new', channel: 'facebook', color: 'red' },
+                { id: 4, name: 'Mr.Sira', time: '2 นาทีที่แล้ว', status: 'new', channel: 'facebook', color: 'red' },
+                { id: 5, name: 'Panawat Treewanich', time: '1 นาทีที่แล้ว', status: 'new', channel: 'line', color: 'red' },
+                { id: 6, name: 'Mr.Surai', time: '35 นาทีที่แล้ว', status: 'completed', channel: 'line', color: 'purple' },
+                { id: 7, name: 'Ms.Wichienwit', time: '30 นาทีที่แล้ว', status: 'completed', channel: 'line', color: 'purple' },
+                { id: 8, name: 'Jak', time: '10 นาทีที่แล้ว', status: 'active', channel: 'line', color: 'green' }
+            ],
+            facebook: [
+                { id: 1, name: 'Mr.Jenni', time: '10 นาทีที่แล้ว', status: 'active', channel: 'facebook', color: 'green' },
+                { id: 3, name: 'Panawat Treewanich', time: '1 นาทีที่แล้ว', status: 'new', channel: 'facebook', color: 'red' },
+                { id: 4, name: 'Mr.Sira', time: '2 นาทีที่แล้ว', status: 'new', channel: 'facebook', color: 'red' },
+                { id: 9, name: 'Mr.Surai', time: '35 นาทีที่แล้ว', status: 'completed', channel: 'facebook', color: 'purple' }
+            ],
+            line: [
+                { id: 5, name: 'Panawat Treewanich', time: '1 นาทีที่แล้ว', status: 'new', channel: 'line', color: 'red' },
+                { id: 2, name: 'Jak', time: '10 นาทีที่แล้ว', status: 'active', channel: 'line', color: 'green' },
+                { id: 6, name: 'Mr.Surai', time: '35 นาทีที่แล้ว', status: 'completed', channel: 'line', color: 'purple' },
+                { id: 8, name: 'Jak', time: '10 นาทีที่แล้ว', status: 'active', channel: 'line', color: 'green' },
+                { id: 7, name: 'Ms.Wichienwit', time: '30 นาทีที่แล้ว', status: 'completed', channel: 'line', color: 'purple' }
+            ]
+        };
+
+        function filterByChannel(channel) {
+            currentChannel = channel;
+            
+            // Update channel buttons
+            document.querySelectorAll('.channel-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-channel="${channel}"]`).classList.add('active');
+            
+            // Show/hide back button and status filters
+            const backBtn = document.getElementById('backBtn');
+            const statusFilters = document.getElementById('statusFilters');
+            
+            if (channel === 'all') {
+                backBtn.style.display = 'none';
+                statusFilters.style.display = 'block';
+                // Reset status filter to all when switching to all channel
+                currentStatus = 'all';
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.status === 'all') {
+                        btn.classList.add('active');
+                    }
+                });
+            } else {
+                backBtn.style.display = 'block';
+                statusFilters.style.display = 'none';
+            }
+            
+            // Load chats for selected channel
+            loadChats(channel);
+        }
+
+        // Search functionality
+        let searchQuery = '';
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                searchQuery = e.target.value.trim().toLowerCase();
+                loadChats(currentChannel);
+            });
+        }
+
+        function loadChats(channel) {
+            const chatList = document.getElementById('chatList');
+            let chats = chatData[channel] || [];
+            
+            // Filter by status if not 'all'
+            if (currentStatus !== 'all') {
+                chats = chats.filter(chat => chat.status === currentStatus);
+            }
+            
+            // Filter by search query
+            if (searchQuery) {
+                chats = chats.filter(chat => 
+                    chat.name.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            chatList.innerHTML = '';
+            
+            chats.forEach(chat => {
+                const chatItem = document.createElement('div');
+                chatItem.className = `chat-item chat-item-${chat.channel}`;
+                chatItem.setAttribute('data-status', chat.status);
+                chatItem.setAttribute('data-chat-id', chat.id);
+                
+                // Create SLA indicator if SLA manager is available
+                let slaIndicator = '';
+                if (typeof slaManager !== 'undefined' && slaManager) {
+                    // Create SLA for new chats
+                    if (chat.status === 'new' && !slaManager.activeSLAs.has(chat.id)) {
+                        slaManager.createSLA(chat.id, chat);
+                    }
+                    
+                    // Get SLA status
+                    const slaStatus = slaManager.getSLAStatus(chat.id);
+                    if (slaStatus) {
+                        slaIndicator = `<div class="chat-item-sla"></div>`;
+                    }
+                }
+                
+                chatItem.innerHTML = `
+                    <div class="chat-status-dot ${chat.color}"></div>
+                    <div class="chat-info">
+                        <div class="chat-name">${chat.name}</div>
+                        <div class="chat-time">${chat.time}</div>
+                    </div>
+                    ${slaIndicator}
+                `;
+                chatItem.onclick = () => openChat(chat.id);
+                chatList.appendChild(chatItem);
+                
+                // Update SLA indicator
+                if (typeof slaManager !== 'undefined' && slaManager) {
+                    setTimeout(() => {
+                        slaManager.checkSLAStatus(chat.id);
+                    }, 100);
+                }
+            });
+        }
+
+        function filterByStatus(status) {
+            currentStatus = status;
+            
+            // Update status filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-status="${status}"]`).classList.add('active');
+            
+            // Reload chats with new status filter
+            loadChats(currentChannel);
+        }
+
+        function goBack() {
+            filterByChannel('all');
+        }
+
+        function addNewChannel() {
+            alert('เพิ่มช่องทางใหม่');
+        }
+
+         function openChat(chatId) {
+             // Get chat data
+             const chat = getChatById(chatId);
+             if (chat) {
+                 // Navigate to chat page with parameters
+                 const url = `chat.html?id=${chatId}&name=${encodeURIComponent(chat.name)}`;
+                 window.location.href = url;
+             }
+         }
+
+         function getChatById(chatId) {
+             // Find chat in all data
+             for (const channel in chatData) {
+                 const chat = chatData[channel].find(c => c.id == chatId);
+                 if (chat) return chat;
+             }
+             return null;
+         }
+
+        // Initialize status filter buttons
+        function initializeStatusFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const status = this.dataset.status;
+                    filterByStatus(status);
+                });
+            });
+        }
+
+        // Initialize inbox
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChats('all');
+            initializeStatusFilters();
+        });
+    </script>
+
+    <!-- Custom Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">ยืนยันการดำเนินการ</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">คุณต้องการดำเนินการต่อหรือไม่?</p>
+            </div>
+            <div class="modal-actions confirm-actions">
+                <button class="action-btn secondary" id="confirmCancelBtn">ยกเลิก</button>
+                <button class="action-btn primary" id="confirmOkBtn">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

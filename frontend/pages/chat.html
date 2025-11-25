@@ -1,0 +1,1247 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - One Chat</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/command-palette.css">
+    <link rel="stylesheet" href="../css/sentiment-styles.css">
+    <link rel="stylesheet" href="../css/enhanced-notifications.css">
+    <link rel="stylesheet" href="../css/ai-models-selector.css">
+    <link rel="stylesheet" href="../css/ai-characters.css">
+    <link rel="stylesheet" href="../css/expert-assistants.css">
+    <link rel="stylesheet" href="../css/image-generation.css">
+    <link rel="stylesheet" href="../css/credit-system.css">
+    <link rel="stylesheet" href="../css/auto-response-styles.css">
+    <link rel="stylesheet" href="../css/auto-response-config.css">
+    <link rel="stylesheet" href="../css/quick-replies.css">
+    <link rel="stylesheet" href="../css/sla-management.css">
+    <link rel="stylesheet" href="../css/knowledge-base.css">
+    <link rel="stylesheet" href="../css/translation.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>One chat</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ค้นหาแชท..." id="searchInput">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon" id="notificationIcon" onclick="toggleNotificationDropdown()">
+                    <i class="fas fa-comment"></i>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </div>
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown" id="notificationDropdown">
+                    <div class="notification-dropdown-header">
+                        <h3>การแจ้งเตือน</h3>
+                        <button class="notification-clear-btn" onclick="clearAllNotifications()" title="ลบทั้งหมด">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">
+                            <i class="fas fa-bell-slash"></i>
+                            <p>ไม่มีการแจ้งเตือน</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="exit-btn" onclick="handleExit()" title="Exit">
+                    <i class="fas fa-square-arrow-up-right"></i>
+                </button>
+                <div class="user-profile" id="userProfileDropdown">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info-wrapper">
+                    <div class="user-info" id="userInfo">
+                        <span class="username" id="currentUser">Admin1.1</span>
+                        <span class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </span>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" onclick="goToAdmin()">
+                            <i class="fas fa-cog"></i>
+                            <span>Admin Panel</span>
+                        </div>
+                        <div class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </div>
+                        <div class="dropdown-item" onclick="goToSettings()">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <nav class="app-menu" id="appMenu">
+                <a href="dashboard.html" class="menu-logo" title="One Chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span class="menu-label brand">One Chat</span>
+                </a>
+                <div class="menu-divider"></div>
+                <button class="menu-btn active" data-action="inbox" title="Inbox รวม">
+                    <i class="fas fa-inbox"></i>
+                    <span class="menu-label">Inbox รวม</span>
+                </button>
+                <button class="menu-btn" data-action="customer-tags" title="ติดแท็กลูกค้า">
+                    <i class="fas fa-tags"></i>
+                    <span class="menu-label">ติดแท็กลูกค้า</span>
+                </button>
+                <button class="menu-btn" data-action="admin-notes" title="บันทึกโน็ตแอดมิน">
+                    <i class="fas fa-file-heart"></i>
+                    <span class="menu-label">บันทึกโน็ตแอดมิน</span>
+                </button>
+                <button class="menu-btn" data-action="templates" title="ตอบด้วย Template">
+                    <i class="fas fa-file-plus"></i>
+                    <span class="menu-label">ตอบด้วย Template</span>
+                </button>
+                <button class="menu-btn" data-action="customer-data" title="ดูข้อมูลลูกค้า">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="menu-label">ดูข้อมูลลูกค้า</span>
+                </button>
+                <div class="menu-divider"></div>
+                <button class="menu-btn" data-action="team-permissions" title="ระบบสิทธิ์แบ่งทีม">
+                    <i class="fas fa-users-cog"></i>
+                    <span class="menu-label">ระบบสิทธิ์แบ่งทีม</span>
+                </button>
+                <button class="menu-btn" data-action="token-report" title="ออกรายงานการใช้ Token Ai">
+                    <i class="fas fa-cog"></i>
+                    <span class="menu-label">ออกรายงานการใช้ Token Ai</span>
+                </button>
+                <button class="menu-btn" data-action="chat-reports" title="รายงานการตอบแชท">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="menu-label">รายงานการตอบแชท</span>
+                </button>
+                <button class="menu-btn" data-action="conversation-archive" title="บทสนทนาที่เก็บไว้">
+                    <i class="fas fa-archive"></i>
+                    <span class="menu-label">บทสนทนาที่เก็บไว้</span>
+                </button>
+                <button class="menu-btn" data-action="ai-prompts" title="Prompt สำหรับ Ai">
+                    <i class="fas fa-code"></i>
+                    <span class="menu-label">Prompt สำหรับ Ai</span>
+                </button>
+            </nav>
+
+            <!-- Chat Content -->
+            <div class="chat-content">
+                <!-- Chat Channels Section -->
+                <div class="chat-channels-section">
+                    <h3>Chat Channels</h3>
+                    <div class="channel-buttons">
+                        <button class="channel-btn" data-channel="all" onclick="goToInbox()">
+                            แชททั้งหมด
+                        </button>
+                        <button class="channel-btn active" data-channel="facebook" onclick="goToInbox()">
+                            Facebook Messenger
+                        </button>
+                        <button class="channel-btn" data-channel="line" onclick="goToInbox()">
+                            Line Official
+                        </button>
+                        <button class="channel-btn add-channel" onclick="addNewChannel()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Conversation Section -->
+                <div class="chat-conversation-section">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <button class="back-btn" onclick="goToInbox()">
+                            <i class="fas fa-arrow-left"></i> BACK
+                        </button>
+                        <div class="customer-info">
+                            <div class="customer-name" id="customerName">Mr.Jenni</div>
+                            <div class="customer-status">
+                                <span class="status-dot online"></span>
+                                Online
+                            </div>
+                        </div>
+                        <button class="customer-info-btn" onclick="openCustomerDataModal()" title="ดูข้อมูลลูกค้า">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages" style="position: relative;">
+                        <!-- Messages will be loaded here -->
+                        <!-- Mini Map for scroll navigation -->
+                        <div class="chat-minimap" id="chatMinimap" style="display: none;">
+                            <div class="chat-minimap-thumb" id="chatMinimapThumb"></div>
+                        </div>
+                    </div>
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="typing-text">กำลังพิมพ์...</span>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input">
+                        <button class="chat-action-btn auto-response-config-btn" onclick="if(window.autoResponseConfig) window.autoResponseConfig.showConfigModal()" title="จัดการการตอบกลับอัตโนมัติ">
+                            <i class="fas fa-robot"></i>
+                        </button>
+                        <button class="chat-action-btn emoji-btn" onclick="toggleEmojiPicker()" title="Emoji">
+                            <i class="far fa-smile"></i>
+                        </button>
+                        <button class="chat-action-btn file-btn" onclick="triggerFileUpload()" title="อัพโหลดไฟล์">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="file" id="fileInput" style="display: none;" multiple accept="image/*,video/*,.pdf,.doc,.docx,.txt" onchange="handleFileSelect(event)">
+                        <div class="emoji-picker" id="emojiPicker">
+                            <div class="emoji-picker-header">
+                                <span>เลือก Emoji</span>
+                                <button class="emoji-picker-close" onclick="toggleEmojiPicker()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="emoji-categories">
+                                <button class="emoji-category-btn active" data-category="smileys" onclick="loadEmojiCategory('smileys')">😊</button>
+                                <button class="emoji-category-btn" data-category="gestures" onclick="loadEmojiCategory('gestures')">👋</button>
+                                <button class="emoji-category-btn" data-category="people" onclick="loadEmojiCategory('people')">👤</button>
+                                <button class="emoji-category-btn" data-category="animals" onclick="loadEmojiCategory('animals')">🐱</button>
+                                <button class="emoji-category-btn" data-category="food" onclick="loadEmojiCategory('food')">🍕</button>
+                                <button class="emoji-category-btn" data-category="travel" onclick="loadEmojiCategory('travel')">✈️</button>
+                                <button class="emoji-category-btn" data-category="objects" onclick="loadEmojiCategory('objects')">💡</button>
+                                <button class="emoji-category-btn" data-category="symbols" onclick="loadEmojiCategory('symbols')">❤️</button>
+                            </div>
+                            <div class="emoji-grid" id="emojiGrid"></div>
+                        </div>
+                        <div class="quick-replies" id="quickReplies" style="display: none;">
+                            <button class="quick-reply-btn" onclick="insertQuickReply('สวัสดีครับ ยินดีต้อนรับ')">สวัสดีครับ ยินดีต้อนรับ</button>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('กรุณารอสักครู่ครับ')">กรุณารอสักครู่ครับ</button>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('ขอบคุณครับ')">ขอบคุณครับ</button>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('มีอะไรให้ช่วยไหมครับ')">มีอะไรให้ช่วยไหมครับ</button>
+                        </div>
+                        <button class="chat-action-btn quick-reply-btn-toggle" onclick="toggleQuickReplies()" title="Quick Replies">
+                            <i class="fas fa-bolt"></i>
+                        </button>
+                        <button class="chat-action-btn voice-btn" onclick="toggleVoiceInput()" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <input type="text" placeholder="Type your message..." id="messageInput" onkeypress="handleKeyPress(event)" oninput="saveDraft()">
+                        <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <!-- File Preview -->
+                    <div class="file-preview-container" id="filePreviewContainer"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/theme-toggle.js"></script>
+    <script src="../js/keyboard-shortcuts.js"></script>
+    <script src="../js/loading-skeletons.js"></script>
+    <script src="../js/command-palette.js"></script>
+    <script src="../js/ai-sentiment.js"></script>
+    <script src="../js/smart-autocomplete.js"></script>
+    <script src="../js/enhanced-notifications.js"></script>
+    <script src="../js/ai-models-selector.js"></script>
+    <script src="../js/ai-characters.js"></script>
+    <script src="../js/expert-assistants.js"></script>
+    <script src="../js/image-generation.js"></script>
+    <script src="../js/credit-system.js"></script>
+    <script src="../js/voice-features.js"></script>
+    <script src="../js/realtime-chat.js"></script>
+    <script src="../js/auto-response-config.js"></script>
+    <script src="../js/quick-replies.js"></script>
+    <script src="../js/sla-management.js"></script>
+    <script src="../js/knowledge-base.js"></script>
+    <script src="../js/translation.js"></script>
+    <script>
+        // Emoji data
+        const emojiData = {
+            smileys: ['😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃', '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😗', '😚', '😙', '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🤫', '🤔', '🤐', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '🤥', '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🤮', '🤧'],
+            gestures: ['👋', '🤚', '🖐', '✋', '🖖', '👌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉', '👆', '🖕', '👇', '☝️', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏', '🙌', '👐', '🤲', '🤝', '🙏'],
+            people: ['👤', '👥', '👶', '🧒', '👦', '👧', '🧑', '👨', '👩', '🧓', '👴', '👵', '👮', '👷', '💂', '🕵️', '👩‍⚕️', '👨‍⚕️', '👩‍🌾', '👨‍🌾', '👩‍🍳', '👨‍🍳', '👩‍🎓', '👨‍🎓', '👩‍🎤', '👨‍🎤', '👩‍🏫', '👨‍🏫', '👩‍🏭', '👨‍🏭'],
+            animals: ['🐱', '🐶', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐽', '🐸', '🐵', '🙈', '🙉', '🙊', '🐒', '🐔', '🐧', '🐦', '🐤', '🐣', '🐥', '🦆', '🦅', '🦉', '🦇'],
+            food: ['🍕', '🍔', '🍟', '🌭', '🍿', '🧂', '🥓', '🥚', '🍳', '🥞', '🥐', '🥨', '🍞', '🥖', '🥯', '🧀', '🥗', '🥙', '🥪', '🌮', '🌯', '🥫', '🍝', '🍜', '🍲', '🍛', '🍣', '🍱', '🥟', '🍤'],
+            travel: ['✈️', '🚀', '🚁', '🚂', '🚃', '🚄', '🚅', '🚆', '🚇', '🚈', '🚉', '🚊', '🚋', '🚌', '🚍', '🚎', '🚐', '🚑', '🚒', '🚓', '🚔', '🚕', '🚖', '🚗', '🚘', '🚙', '🚚', '🚛', '🚜', '🏎️'],
+            objects: ['💡', '🔦', '🕯️', '🔋', '🔌', '💻', '🖥️', '🖨️', '⌨️', '🖱️', '🖲️', '🕹️', '🗜️', '💾', '💿', '📀', '📱', '📞', '☎️', '📟', '📠', '📺', '📻', '🎙️', '🎚️', '🎛️', '⛱️', '🧳', '🌂', '☂️'],
+            symbols: ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟', '☮️', '✝️', '☪️', '🕉️', '☸️', '✡️', '🔯', '🕎', '☯️', '☦️', '🛐']
+        };
+
+        let selectedFiles = [];
+
+        // Emoji Picker Functions
+        function toggleEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            const emojiBtn = document.querySelector('.emoji-btn');
+            
+            if (picker.classList.contains('show')) {
+                picker.classList.remove('show');
+                emojiBtn.classList.remove('active');
+            } else {
+                picker.classList.add('show');
+                emojiBtn.classList.add('active');
+                loadEmojiCategory('smileys');
+            }
+        }
+
+        function loadEmojiCategory(category) {
+            const grid = document.getElementById('emojiGrid');
+            const emojis = emojiData[category] || [];
+            
+            grid.innerHTML = '';
+            
+            emojis.forEach(emoji => {
+                const btn = document.createElement('button');
+                btn.className = 'emoji-item';
+                btn.textContent = emoji;
+                btn.onclick = () => insertEmoji(emoji);
+                grid.appendChild(btn);
+            });
+            
+            // Update active category
+            document.querySelectorAll('.emoji-category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function insertEmoji(emoji) {
+            const input = document.getElementById('messageInput');
+            const cursorPos = input.selectionStart;
+            const textBefore = input.value.substring(0, cursorPos);
+            const textAfter = input.value.substring(cursorPos);
+            
+            input.value = textBefore + emoji + textAfter;
+            input.focus();
+            input.setSelectionRange(cursorPos + emoji.length, cursorPos + emoji.length);
+        }
+
+        // File Upload Functions
+        function triggerFileUpload() {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleFileSelect(e) {
+            const files = Array.from(e.target.files);
+            
+            files.forEach(file => {
+                // Check file size (max 10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    showNotification(`ไฟล์ ${file.name} ใหญ่เกินไป (สูงสุด 10MB)`, 'error');
+                    return;
+                }
+                
+                // Check if file already exists
+                if (selectedFiles.find(f => f.name === file.name && f.size === file.size)) {
+                    return;
+                }
+                
+                selectedFiles.push(file);
+                addFilePreview(file);
+            });
+            
+            // Show preview container
+            const previewContainer = document.getElementById('filePreviewContainer');
+            if (selectedFiles.length > 0) {
+                previewContainer.classList.add('show');
+            }
+            
+            // Reset input
+            e.target.value = '';
+        }
+
+        function addFilePreview(file) {
+            const container = document.getElementById('filePreviewContainer');
+            const previewItem = document.createElement('div');
+            previewItem.className = 'file-preview-item';
+            previewItem.dataset.fileName = file.name;
+            
+            const fileIcon = getFileIcon(file);
+            const fileSize = formatFileSize(file.size);
+            
+            previewItem.innerHTML = `
+                ${fileIcon}
+                <div class="file-preview-info">
+                    <div class="file-preview-name">${file.name}</div>
+                    <div class="file-preview-size">${fileSize}</div>
+                </div>
+                <button class="file-preview-remove" onclick="removeFilePreview('${file.name}')">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(previewItem);
+            
+            // Load image preview if it's an image
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = previewItem.querySelector('img');
+                    if (img) {
+                        img.src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function getFileIcon(file) {
+            if (file.type.startsWith('image/')) {
+                return '<img src="" alt="Preview" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px;">';
+            }
+            
+            const icons = {
+                'application/pdf': '📄',
+                'application/msword': '📝',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '📝',
+                'text/plain': '📄',
+                'video/': '🎥'
+            };
+            
+            for (const [type, icon] of Object.entries(icons)) {
+                if (file.type.includes(type)) {
+                    return `<span style="font-size: 2rem;">${icon}</span>`;
+                }
+            }
+            
+            return '<span style="font-size: 2rem;">📎</span>';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function removeFilePreview(fileName) {
+            selectedFiles = selectedFiles.filter(f => f.name !== fileName);
+            
+            const previewItem = document.querySelector(`.file-preview-item[data-file-name="${fileName}"]`);
+            if (previewItem) {
+                previewItem.remove();
+            }
+            
+            // Hide preview container if no files
+            const previewContainer = document.getElementById('filePreviewContainer');
+            if (selectedFiles.length === 0) {
+                previewContainer.classList.remove('show');
+            }
+        }
+
+        // Chat specific functionality
+        function goToInbox() {
+            window.location.href = 'inbox.html';
+        }
+
+        function addNewChannel() {
+            alert('เพิ่มช่องทางใหม่');
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            const chatId = new URLSearchParams(window.location.search).get('id') || 'default';
+            
+            // ตรวจสอบ token และ currentUser
+            const token = localStorage.getItem('token');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            
+            if (!token && !currentUser.id) {
+                showNotification('กรุณาเข้าสู่ระบบก่อนส่งข้อความ', 'error');
+                return;
+            }
+            
+            // ถ้าไม่มี token แต่มี currentUser ให้สร้าง mock token
+            if (!token && currentUser.id) {
+                const mockToken = 'mock_token_' + Date.now() + '_' + currentUser.id;
+                localStorage.setItem('token', mockToken);
+            }
+            
+            // Send message if there's text or files
+            if (message || selectedFiles.length > 0) {
+                if (message) {
+                    // Disable send button while sending
+                    const sendBtn = document.getElementById('sendBtn');
+                    if (sendBtn) {
+                        sendBtn.disabled = true;
+                        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    }
+                    
+                    // แสดงข้อความใน UI ทันที
+                    addMessageToChat(message, 'admin');
+                    
+                    // ส่งข้อความผ่าน API และ Socket.io
+                    try {
+                        if (window.realtimeChat && window.realtimeChat.sendMessageRealtime) {
+                            await window.realtimeChat.sendMessageRealtime(chatId, message, 'admin');
+                            
+                            // ตรวจสอบและส่ง auto-response
+                            if (window.realtimeChat.checkAndTriggerAutoResponse) {
+                                await window.realtimeChat.checkAndTriggerAutoResponse(chatId, message);
+                            }
+                        } else {
+                            // Fallback: ส่งผ่าน API ธรรมดา
+                            const response = await fetch(`http://localhost:3000/api/chats/${chatId}/messages`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${token || 'mock_token'}`
+                                },
+                                body: JSON.stringify({
+                                    content: message,
+                                    type: 'admin'
+                                })
+                            });
+                            
+                            if (!response.ok) {
+                                // ถ้า API ไม่ทำงาน ให้ทำงานแบบ offline
+                                console.warn('API not available, using offline mode');
+                                // ตรวจสอบ auto-response แบบ offline
+                                checkAutoResponseOffline(chatId, message);
+                            } else {
+                                // ตรวจสอบ auto-response
+                                try {
+                                    const autoResponse = await fetch('http://localhost:3000/api/auto-response/analyze', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'Authorization': `Bearer ${token || 'mock_token'}`
+                                        },
+                                        body: JSON.stringify({
+                                            message: message,
+                                            chatId: chatId
+                                        })
+                                    });
+                                    
+                                    if (autoResponse.ok) {
+                                        const autoData = await autoResponse.json();
+                                        if (autoData.analysis && autoData.analysis.shouldRespond) {
+                                            showTypingIndicator('กำลังตอบกลับอัตโนมัติ...');
+                                            setTimeout(async () => {
+                                                try {
+                                                    await fetch('http://localhost:3000/api/auto-response/send', {
+                                                        method: 'POST',
+                                                        headers: {
+                                                            'Content-Type': 'application/json',
+                                                            'Authorization': `Bearer ${token || 'mock_token'}`
+                                                        },
+                                                        body: JSON.stringify({
+                                                            chatId: chatId,
+                                                            response: autoData.analysis.response
+                                                        })
+                                                    });
+                                                } catch (err) {
+                                                    // ถ้า API ไม่ทำงาน ให้แสดง auto-response แบบ offline
+                                                    displayAutoResponseOffline(autoData.analysis.response);
+                                                }
+                                                hideTypingIndicator();
+                                            }, 1000);
+                                        }
+                                    }
+                                } catch (autoErr) {
+                                    // ถ้า auto-response API ไม่ทำงาน ให้ใช้ offline mode
+                                    checkAutoResponseOffline(chatId, message);
+                                }
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Error sending message:', error);
+                        
+                        // ถ้าเป็น network error ให้ทำงานแบบ offline
+                        if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                            console.warn('Network error, using offline mode');
+                            checkAutoResponseOffline(chatId, message);
+                        } else {
+                            showNotification(`เกิดข้อผิดพลาดในการส่งข้อความ: ${error.message}`, 'error');
+                            // ลบข้อความที่แสดงใน UI ถ้าส่งไม่สำเร็จ
+                            const chatMessages = document.getElementById('chatMessages');
+                            if (chatMessages) {
+                                const lastMessage = chatMessages.querySelector('.admin-message:last-child');
+                                if (lastMessage) {
+                                    lastMessage.remove();
+                                }
+                            }
+                        }
+                    } finally {
+                        // Enable send button
+                        if (sendBtn) {
+                            sendBtn.disabled = false;
+                            sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                        }
+                    }
+                }
+                
+                // Send files
+                if (selectedFiles.length > 0) {
+                    selectedFiles.forEach(file => {
+                        addFileMessageToChat(file, 'admin');
+                    });
+                }
+                
+                // Clear input, files, and draft
+                input.value = '';
+                selectedFiles = [];
+                document.getElementById('filePreviewContainer').innerHTML = '';
+                document.getElementById('filePreviewContainer').classList.remove('show');
+                
+                // Clear draft
+                localStorage.removeItem(`chatDraft_${chatId}`);
+            }
+        }
+        
+        function showTypingIndicator(message = 'กำลังพิมพ์...') {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                const typingText = indicator.querySelector('.typing-text');
+                if (typingText) {
+                    typingText.textContent = message;
+                }
+                indicator.style.display = 'flex';
+            }
+        }
+        
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.style.display = 'none';
+            }
+        }
+        
+        // Auto-response offline mode - สำหรับข้อความจากลูกค้า
+        function checkAutoResponseOffline(chatId, message, isCustomer = false) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Keywords และ responses
+            const autoResponseRules = {
+                'สวัสดี': ['สวัสดีครับ ยินดีต้อนรับสู่ One Chat มีอะไรให้ช่วยไหมครับ?', 'สวัสดีค่ะ ยินดีให้บริการค่ะ'],
+                'hello': ['สวัสดีครับ ยินดีต้อนรับสู่ One Chat มีอะไรให้ช่วยไหมครับ?'],
+                'hi': ['สวัสดีครับ ยินดีต้อนรับสู่ One Chat มีอะไรให้ช่วยไหมครับ?'],
+                'ราคา': ['กรุณาแจ้งรายละเอียดสินค้าหรือบริการที่สนใจครับ ผมจะส่งราคาให้ทันที'],
+                'price': ['กรุณาแจ้งรายละเอียดสินค้าหรือบริการที่สนใจครับ ผมจะส่งราคาให้ทันที'],
+                'สั่งซื้อ': ['ขอบคุณที่สนใจสั่งซื้อครับ กรุณาแจ้งรายละเอียดสินค้าและจำนวนที่ต้องการได้เลย'],
+                'order': ['ขอบคุณที่สนใจสั่งซื้อครับ กรุณาแจ้งรายละเอียดสินค้าและจำนวนที่ต้องการได้เลย'],
+                'ขอบคุณ': ['ยินดีให้บริการครับ มีอะไรให้ช่วยเพิ่มเติมไหมครับ?'],
+                'thank': ['ยินดีให้บริการครับ มีอะไรให้ช่วยเพิ่มเติมไหมครับ?']
+            };
+            
+            // ตรวจสอบ keywords - ถ้าเป็นข้อความจากลูกค้าให้ตอบกลับอัตโนมัติ
+            if (isCustomer) {
+                for (const [keyword, responses] of Object.entries(autoResponseRules)) {
+                    if (lowerMessage.includes(keyword.toLowerCase())) {
+                        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                        showTypingIndicator('กำลังตอบกลับอัตโนมัติ...');
+                        setTimeout(() => {
+                            displayAutoResponseOffline(randomResponse);
+                            hideTypingIndicator();
+                        }, 1000);
+                        return;
+                    }
+                }
+            }
+        }
+        
+        // ฟังก์ชันสำหรับส่งข้อความจากลูกค้า (จำลอง)
+        async function sendCustomerMessage(chatId, message) {
+            try {
+                // ส่งข้อความจากลูกค้า
+                const response = await fetch(`http://localhost:3000/api/customer/${chatId}/messages`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        content: message,
+                        customerId: null // หรือ customer ID ถ้ามี
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    // แสดงข้อความจากลูกค้า
+                    addMessageToChat(message, 'customer');
+                    
+                    // ตรวจสอบ auto-response
+                    checkAutoResponseOffline(chatId, message, true);
+                    
+                    return data;
+                } else {
+                    // Fallback: ทำงานแบบ offline
+                    addMessageToChat(message, 'customer');
+                    checkAutoResponseOffline(chatId, message, true);
+                }
+            } catch (error) {
+                console.error('Error sending customer message:', error);
+                // Fallback: ทำงานแบบ offline
+                addMessageToChat(message, 'customer');
+                checkAutoResponseOffline(chatId, message, true);
+            }
+        }
+        
+        function displayAutoResponseOffline(response) {
+            const chatMessages = document.getElementById('chatMessages');
+            if (!chatMessages) return;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message customer-message auto-response';
+            messageDiv.dataset.messageId = `auto-${Date.now()}`;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            messageDiv.innerHTML = `
+                <div class="message-bubble auto-response-bubble">
+                    <div class="auto-response-badge">
+                        <i class="fas fa-robot"></i> ตอบกลับอัตโนมัติ
+                    </div>
+                    <div class="message-text">${escapeHtml(response)}</div>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // ฟังก์ชันสำหรับจำลองการส่งข้อความจากลูกค้า (สำหรับทดสอบ)
+        function simulateCustomerMessage(message) {
+            const chatId = new URLSearchParams(window.location.search).get('id') || 'default';
+            sendCustomerMessage(chatId, message);
+        }
+        
+        // Export สำหรับใช้ใน console หรือทดสอบ
+        window.simulateCustomerMessage = simulateCustomerMessage;
+
+        function addFileMessageToChat(file, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+            
+            let fileContent = '';
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    fileContent = `<img src="${e.target.result}" style="max-width: 300px; border-radius: 8px; margin-top: 0.5rem;" alt="${file.name}">`;
+                    messageDiv.querySelector('.message-bubble').innerHTML += fileContent;
+                };
+                reader.readAsDataURL(file);
+                fileContent = `<div class="file-info" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                    <i class="fas fa-image" style="font-size: 1.5rem;"></i>
+                    <span>${file.name}</span>
+                </div>`;
+            } else {
+                fileContent = `<div class="file-info" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                    <i class="fas fa-file" style="font-size: 1.5rem;"></i>
+                    <span>${file.name} (${formatFileSize(file.size)})</span>
+                </div>`;
+            }
+            
+            if (sender === 'admin') {
+                messageDiv.innerHTML = `
+                    <div class="message-bubble">
+                        ${fileContent}
+                        <div class="message-time">${timeString}</div>
+                        <div class="message-sender">Admin1.1</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-bubble">
+                        ${fileContent}
+                        <div class="message-time">${timeString}</div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addMessageToChat(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+            
+            if (sender === 'admin') {
+                messageDiv.innerHTML = `
+                    <div class="message-bubble">
+                        <div class="message-text">${message}</div>
+                        <div class="message-time">${timeString}</div>
+                        <div class="message-sender">Admin1.1</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-bubble">
+                        <div class="message-text">${message}</div>
+                        <div class="message-time">${timeString}</div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Sample chat messages data
+        const chatMessagesData = {
+            1: [
+                { sender: 'customer', text: 'สวัสดีครับ ผมสนใจสินค้าของคุณ', time: '10:30 AM' },
+                { sender: 'admin', text: 'สวัสดีครับยินดีต้อนรับสู่...มีอะไรให้ช่วยไหมครับ', time: '10:32 AM' }
+            ],
+            2: [
+                { sender: 'customer', text: 'สวัสดีครับ ผมสนใจสินค้าของคุณ', time: '10:30 AM' },
+                { sender: 'admin', text: 'สวัสดีครับยินดีต้อนรับสู่...มีอะไรให้ช่วยไหมครับ', time: '10:32 AM' }
+            ],
+            3: [
+                { sender: 'customer', text: 'สวัสดีครับ ผมสนใจสินค้าของคุณ', time: '10:30 AM' },
+                { sender: 'admin', text: 'สวัสดีครับยินดีต้อนรับสู่...มีอะไรให้ช่วยไหมครับ', time: '10:32 AM' }
+            ]
+        };
+
+        // Load chat data from URL parameters
+        function loadChatData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const chatId = urlParams.get('id');
+            const customerName = urlParams.get('name');
+            
+            const customerNameEl = document.getElementById('customerName');
+            if (customerName && customerNameEl) {
+                customerNameEl.textContent = customerName;
+            }
+            
+            // Load chat messages
+            if (chatId && chatMessagesData[chatId]) {
+                loadChatMessages(chatMessagesData[chatId]);
+            } else {
+                // Load default messages if no chatId
+                const defaultMessages = [
+                    { sender: 'customer', text: 'สวัสดีครับ ผมสนใจสินค้าของคุณ', time: '10:30 AM' },
+                    { sender: 'admin', text: 'สวัสดีครับยินดีต้อนรับสู่...มีอะไรให้ช่วยไหมครับ', time: '10:32 AM' }
+                ];
+                loadChatMessages(defaultMessages);
+            }
+        }
+
+        function loadChatMessages(messages) {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            
+            messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${msg.sender}-message`;
+                
+                if (msg.sender === 'admin') {
+                    messageDiv.innerHTML = `
+                        <div class="message-bubble">
+                            <div class="message-text">${msg.text}</div>
+                            <div class="message-time">${msg.time}</div>
+                            <div class="message-sender">Admin1.1</div>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="message-bubble">
+                            <div class="message-text">${msg.text}</div>
+                            <div class="message-time">${msg.time}</div>
+                        </div>
+                    `;
+                }
+                
+                chatMessages.appendChild(messageDiv);
+            });
+        }
+
+        // Close emoji picker when clicking outside
+        document.addEventListener('click', function(e) {
+            const picker = document.getElementById('emojiPicker');
+            const emojiBtn = document.querySelector('.emoji-btn');
+            
+            if (picker && !picker.contains(e.target) && !emojiBtn.contains(e.target)) {
+                picker.classList.remove('show');
+                if (emojiBtn) {
+                    emojiBtn.classList.remove('active');
+                }
+            }
+        });
+
+        // Initialize chat
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChatData();
+            // Initialize emoji picker with first category
+            loadEmojiCategory('smileys');
+            
+            // Auto-scroll to bottom
+            const chatMessages = document.getElementById('chatMessages');
+            if (chatMessages) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Initialize message draft auto-save
+            initializeDraftAutoSave();
+            
+            // Initialize quick actions
+            initializeQuickActions();
+            
+            // Load draft if exists
+            loadDraft();
+            
+            // ตั้งค่า chat ID สำหรับ realtime
+            const urlParams = new URLSearchParams(window.location.search);
+            const chatId = urlParams.get('id');
+            if (chatId && window.realtimeChat && window.realtimeChat.setCurrentChatId) {
+                window.realtimeChat.setCurrentChatId(chatId);
+            }
+            
+            // Close customer data modal
+            const closeCustomerDataModal = document.getElementById('closeCustomerDataModal');
+            if (closeCustomerDataModal) {
+                closeCustomerDataModal.addEventListener('click', function() {
+                    const modal = document.getElementById('customerDataModal');
+                    if (modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Close modal when clicking outside
+            const customerDataModal = document.getElementById('customerDataModal');
+            if (customerDataModal) {
+                customerDataModal.addEventListener('click', function(e) {
+                    if (e.target === customerDataModal) {
+                        customerDataModal.style.display = 'none';
+                    }
+                });
+            }
+        });
+        
+        // Draft Auto-Save Functions
+        function initializeDraftAutoSave() {
+            const input = document.getElementById('messageInput');
+            if (!input) return;
+            
+            // Auto-save every 2 seconds
+            let saveTimeout;
+            input.addEventListener('input', function() {
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    saveDraft();
+                }, 2000);
+            });
+        }
+        
+        function saveDraft() {
+            const input = document.getElementById('messageInput');
+            if (!input) return;
+            
+            const draft = input.value.trim();
+            const chatId = new URLSearchParams(window.location.search).get('id') || 'default';
+            
+            if (draft) {
+                localStorage.setItem(`chatDraft_${chatId}`, draft);
+            } else {
+                localStorage.removeItem(`chatDraft_${chatId}`);
+            }
+        }
+        
+        function loadDraft() {
+            const input = document.getElementById('messageInput');
+            if (!input) return;
+            
+            const chatId = new URLSearchParams(window.location.search).get('id') || 'default';
+            const draft = localStorage.getItem(`chatDraft_${chatId}`);
+            
+            if (draft) {
+                input.value = draft;
+                showNotification('โหลดข้อความที่บันทึกไว้แล้ว', 'info');
+            }
+        }
+        
+        // Quick Actions Functions
+        function initializeQuickActions() {
+            // Add right-click context menu for messages
+            document.addEventListener('contextmenu', function(e) {
+                if (e.target.closest('.message-bubble')) {
+                    e.preventDefault();
+                    showMessageContextMenu(e, e.target.closest('.message-bubble'));
+                }
+            });
+        }
+        
+        function showMessageContextMenu(e, messageElement) {
+            // Remove existing menu
+            const existingMenu = document.querySelector('.message-context-menu');
+            if (existingMenu) {
+                existingMenu.remove();
+            }
+            
+            const menu = document.createElement('div');
+            menu.className = 'message-context-menu';
+            menu.style.left = e.pageX + 'px';
+            menu.style.top = e.pageY + 'px';
+            
+            menu.innerHTML = `
+                <button onclick="copyMessage('${messageElement.querySelector('.message-text').textContent.replace(/'/g, "\\'")}')">
+                    <i class="fas fa-copy"></i> คัดลอก
+                </button>
+                <button onclick="addReaction('👍', this)">
+                    <i class="fas fa-thumbs-up"></i> ถูกใจ
+                </button>
+                <button onclick="deleteMessage(this)">
+                    <i class="fas fa-trash"></i> ลบ
+                </button>
+            `;
+            
+            document.body.appendChild(menu);
+            
+            // Close menu on click outside
+            setTimeout(() => {
+                document.addEventListener('click', function closeMenu() {
+                    menu.remove();
+                    document.removeEventListener('click', closeMenu);
+                }, { once: true });
+            }, 100);
+        }
+        
+        function copyMessage(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('คัดลอกข้อความแล้ว', 'success');
+            });
+        }
+        
+        function addReaction(emoji, button) {
+            const message = button.closest('.message-bubble');
+            if (!message) return;
+            
+            let reactions = message.querySelector('.message-reactions');
+            if (!reactions) {
+                reactions = document.createElement('div');
+                reactions.className = 'message-reactions';
+                message.appendChild(reactions);
+            }
+            
+            const reaction = document.createElement('span');
+            reaction.className = 'reaction-item';
+            reaction.textContent = emoji;
+            reaction.onclick = () => reaction.remove();
+            reactions.appendChild(reaction);
+        }
+        
+        function deleteMessage(button) {
+            const message = button.closest('.message');
+            if (message && confirm('คุณต้องการลบข้อความนี้หรือไม่?')) {
+                message.remove();
+                showNotification('ลบข้อความแล้ว', 'success');
+            }
+        }
+        
+        // Quick Replies Functions
+        function toggleQuickReplies() {
+            const quickReplies = document.getElementById('quickReplies');
+            if (quickReplies) {
+                quickReplies.style.display = quickReplies.style.display === 'none' ? 'flex' : 'none';
+            }
+        }
+        
+        function insertQuickReply(text) {
+            const input = document.getElementById('messageInput');
+            if (input && input.type !== 'file') {
+                try {
+                    input.value = text;
+                    input.focus();
+                    toggleQuickReplies();
+                } catch (error) {
+                    console.error('Error setting input value:', error);
+                }
+            }
+        }
+        
+        // Voice Input Functions
+        let recognition = null;
+        let isRecording = false;
+        
+        function toggleVoiceInput() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                showNotification('เบราว์เซอร์ของคุณไม่รองรับการจดจำเสียง', 'error');
+                return;
+            }
+            
+            if (!recognition) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = 'th-TH';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    const input = document.getElementById('messageInput');
+                    if (input) {
+                        input.value = transcript;
+                        input.focus();
+                    }
+                };
+                
+                recognition.onerror = function(event) {
+                    showNotification('เกิดข้อผิดพลาดในการจดจำเสียง', 'error');
+                };
+                
+                recognition.onend = function() {
+                    isRecording = false;
+                    const voiceBtn = document.querySelector('.voice-btn');
+                    if (voiceBtn) {
+                        voiceBtn.classList.remove('recording');
+                    }
+                };
+            }
+            
+            if (isRecording) {
+                recognition.stop();
+                isRecording = false;
+                const voiceBtn = document.querySelector('.voice-btn');
+                if (voiceBtn) {
+                    voiceBtn.classList.remove('recording');
+                }
+            } else {
+                recognition.start();
+                isRecording = true;
+                const voiceBtn = document.querySelector('.voice-btn');
+                if (voiceBtn) {
+                    voiceBtn.classList.add('recording');
+                }
+                showNotification('กำลังฟัง...', 'info');
+            }
+        }
+    </script>
+
+    <!-- Custom Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">ยืนยันการดำเนินการ</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">คุณต้องการดำเนินการต่อหรือไม่?</p>
+            </div>
+            <div class="modal-actions confirm-actions">
+                <button class="action-btn secondary" id="confirmCancelBtn">ยกเลิก</button>
+                <button class="action-btn primary" id="confirmOkBtn">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Data Modal -->
+    <div class="modal" id="customerDataModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>ข้อมูลลูกค้า</h3>
+                <button class="close-btn" id="closeCustomerDataModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="customer-data-container">
+                    <div class="customer-basic-info">
+                        <div class="customer-avatar-large">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="customer-details">
+                            <h4 id="customerNameModal">John Doe</h4>
+                            <p id="customerEmail">john.doe@example.com</p>
+                            <p id="customerPhone">+66 123 456 789</p>
+                            <div class="customer-tags" id="customerTags">
+                                <span class="tag">VIP</span>
+                                <span class="tag">Premium</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-tabs">
+                        <button class="tab-btn active" data-tab="conversations">บทสนทนา</button>
+                        <button class="tab-btn" data-tab="notes">โน็ต</button>
+                        <button class="tab-btn" data-tab="history">ประวัติ</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-panel active" id="conversations-tab">
+                            <div class="conversation-list" id="conversationList">
+                                <!-- Conversations will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="notes-tab">
+                            <div class="notes-container">
+                                <div class="add-note-form">
+                                    <textarea id="newNote" placeholder="เพิ่มโน็ตใหม่..."></textarea>
+                                    <button onclick="addCustomerNote()">เพิ่มโน็ต</button>
+                                </div>
+                                <div class="notes-list" id="notesList">
+                                    <!-- Notes will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="history-tab">
+                            <div class="history-container" id="historyContainer">
+                                <!-- History will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

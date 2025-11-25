@@ -1,0 +1,1831 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Chat Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/command-palette.css">
+    <link rel="stylesheet" href="../css/sentiment-styles.css">
+    <link rel="stylesheet" href="../css/enhanced-notifications.css">
+    <link rel="stylesheet" href="../css/ai-models-selector.css">
+    <link rel="stylesheet" href="../css/ai-characters.css">
+    <link rel="stylesheet" href="../css/expert-assistants.css">
+    <link rel="stylesheet" href="../css/image-generation.css">
+    <link rel="stylesheet" href="../css/credit-system.css">
+    <link rel="stylesheet" href="../css/quick-replies.css">
+    <link rel="stylesheet" href="../css/sla-management.css">
+    <link rel="stylesheet" href="../css/knowledge-base.css">
+    <link rel="stylesheet" href="../css/priority-queue.css">
+    <link rel="stylesheet" href="../css/translation.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>One chat</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ค้นหาแชท..." id="searchInput">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon" id="notificationIcon" onclick="toggleNotificationDropdown()">
+                    <i class="fas fa-comment"></i>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </div>
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown" id="notificationDropdown">
+                    <div class="notification-dropdown-header">
+                        <h3>การแจ้งเตือน</h3>
+                        <button class="notification-clear-btn" onclick="clearAllNotifications()" title="ลบทั้งหมด">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">
+                            <i class="fas fa-bell-slash"></i>
+                            <p>ไม่มีการแจ้งเตือน</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="exit-btn" onclick="handleExit()" title="Exit">
+                    <i class="fas fa-square-arrow-up-right"></i>
+                </button>
+                <div class="user-profile" id="userProfileDropdown">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info-wrapper">
+                    <div class="user-info" id="userInfo">
+                        <span class="username" id="currentUser">Admin 1.1</span>
+                        <span class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </span>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" onclick="goToAdmin()">
+                            <i class="fas fa-cog"></i>
+                            <span>Admin Panel</span>
+                        </div>
+                        <div class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </div>
+                        <div class="dropdown-item" onclick="goToSettings()">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <nav class="app-menu" id="appMenu">
+                <div class="menu-logo" title="One Chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span class="menu-label brand">One Chat</span>
+                </div>
+                <div class="menu-divider"></div>
+                <!-- User Features -->
+                <button class="menu-btn" data-action="inbox" title="Inbox รวม">
+                    <i class="fas fa-inbox"></i>
+                    <span class="menu-label">Inbox รวม</span>
+                </button>
+                <button class="menu-btn" data-action="customer-tags" title="ติดแท็กลูกค้า">
+                    <i class="fas fa-tags"></i>
+                    <span class="menu-label">ติดแท็กลูกค้า</span>
+                </button>
+                <button class="menu-btn" data-action="admin-notes" title="บันทึกโน็ตแอดมิน">
+                    <i class="fas fa-file-heart"></i>
+                    <span class="menu-label">บันทึกโน็ตแอดมิน</span>
+                </button>
+                <button class="menu-btn" data-action="templates" title="ตอบด้วย Template">
+                    <i class="fas fa-file-plus"></i>
+                    <span class="menu-label">ตอบด้วย Template</span>
+                </button>
+                <button class="menu-btn" data-action="customer-data" title="ดูข้อมูลลูกค้า">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="menu-label">ดูข้อมูลลูกค้า</span>
+                </button>
+                <div class="menu-divider"></div>
+                <!-- Admin Features -->
+                <button class="menu-btn" data-action="team-permissions" title="ระบบสิทธิ์แบ่งทีม">
+                    <i class="fas fa-users-cog"></i>
+                    <span class="menu-label">ระบบสิทธิ์แบ่งทีม</span>
+                </button>
+                <button class="menu-btn" data-action="token-report" title="ออกรายงานการใช้ Token Ai">
+                    <i class="fas fa-cog"></i>
+                    <span class="menu-label">ออกรายงานการใช้ Token Ai</span>
+                </button>
+                <button class="menu-btn" data-action="chat-reports" title="รายงานการตอบแชท">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="menu-label">รายงานการตอบแชท</span>
+                </button>
+                <button class="menu-btn" data-action="conversation-archive" title="บทสนทนาที่เก็บไว้">
+                    <i class="fas fa-archive"></i>
+                    <span class="menu-label">บทสนทนาที่เก็บไว้</span>
+                </button>
+                <button class="menu-btn" data-action="ai-prompts" title="Prompt สำหรับ Ai">
+                    <i class="fas fa-code"></i>
+                    <span class="menu-label">Prompt สำหรับ Ai</span>
+                </button>
+                <div class="menu-divider"></div>
+                <!-- New Features -->
+                <button class="menu-btn" data-action="quick-replies" title="Quick Replies">
+                    <i class="fas fa-bolt"></i>
+                    <span class="menu-label">Quick Replies</span>
+                </button>
+                <button class="menu-btn" data-action="sla-management" title="SLA Management">
+                    <i class="fas fa-clock"></i>
+                    <span class="menu-label">SLA Management</span>
+                </button>
+                <button class="menu-btn" data-action="knowledge-base" title="ฐานความรู้">
+                    <i class="fas fa-book"></i>
+                    <span class="menu-label">ฐานความรู้</span>
+                </button>
+                <button class="menu-btn" data-action="priority-queue" title="Priority Queue">
+                    <i class="fas fa-sort-amount-down"></i>
+                    <span class="menu-label">Priority Queue</span>
+                </button>
+            </nav>
+
+            <div class="main-content-area">
+                <!-- Dashboard Content -->
+                <div class="dashboard-welcome">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h2 class="greeting-text">สวัสดีครับ, <span id="userName">Admin 1.1</span> 👋</h2>
+                            <p class="welcome-subtitle">ยินดีต้อนรับสู่ One Chat Dashboard</p>
+                        </div>
+                        <div class="welcome-time">
+                            <div class="current-time" id="currentTime"></div>
+                            <div class="current-date" id="currentDate"></div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card stat-card-primary hover-lift">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">แชททั้งหมด</div>
+                                <div class="stat-value" id="totalChatsStat">0</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+12%</span> จากเมื่อวาน
+                                </div>
+                            </div>
+                            <div class="stat-wave"></div>
+                        </div>
+
+                        <div class="stat-card stat-card-success hover-lift">
+                            <div class="stat-icon">
+                                <i class="fas fa-inbox"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">แชทใหม่วันนี้</div>
+                                <div class="stat-value" id="newChatsStat">0</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+5</span> รายการใหม่
+                                </div>
+                            </div>
+                            <div class="stat-wave"></div>
+                        </div>
+
+                        <div class="stat-card stat-card-warning hover-lift">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">เวลาตอบเฉลี่ย</div>
+                                <div class="stat-value" id="avgResponseStat">0</div>
+                                <div class="stat-change negative">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span>-2 นาที</span> ดีขึ้น
+                                </div>
+                            </div>
+                            <div class="stat-wave"></div>
+                        </div>
+
+                        <div class="stat-card stat-card-info hover-lift">
+                            <div class="stat-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">AI Responses</div>
+                                <div class="stat-value" id="aiResponsesStat">0</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+23%</span> การใช้งาน
+                                </div>
+                            </div>
+                            <div class="stat-wave"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-bolt"></i>
+                            Quick Actions
+                        </h3>
+                        <div class="quick-actions-grid">
+                            <button class="quick-action-btn hover-lift" onclick="window.location.href='inbox.html'">
+                                <div class="quick-action-icon inbox-icon">
+                                    <i class="fas fa-inbox"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <span class="quick-action-title">Inbox รวม</span>
+                                    <span class="quick-action-desc">จัดการแชททั้งหมด</span>
+                                </div>
+                                <div class="quick-action-badge" id="inboxBadge">0</div>
+                            </button>
+
+                            <button class="quick-action-btn hover-lift" onclick="openModal('templateModal')">
+                                <div class="quick-action-icon template-icon">
+                                    <i class="fas fa-file-plus"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <span class="quick-action-title">Templates</span>
+                                    <span class="quick-action-desc">ตอบด้วย Template</span>
+                                </div>
+                            </button>
+
+                            <button class="quick-action-btn hover-lift" onclick="openModal('reportsModal')">
+                                <div class="quick-action-icon report-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <span class="quick-action-title">รายงาน</span>
+                                    <span class="quick-action-desc">ดูสถิติและรายงาน</span>
+                                </div>
+                            </button>
+
+                            <button class="quick-action-btn hover-lift" onclick="openModal('customerTagsModal')">
+                                <div class="quick-action-icon tag-icon">
+                                    <i class="fas fa-tags"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <span class="quick-action-title">แท็กลูกค้า</span>
+                                    <span class="quick-action-desc">จัดการแท็กลูกค้า</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Recent Chats -->
+                        <div class="dashboard-card recent-chats-card hover-lift">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-comment-dots"></i>
+                                    แชทล่าสุด
+                                </h3>
+                                <a href="inbox.html" class="view-all-link">ดูทั้งหมด <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <div class="recent-chats-list" id="recentChatsList">
+                                <!-- Recent chats will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Activity Chart -->
+                        <div class="dashboard-card chart-card hover-lift">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-chart-line"></i>
+                                    สถิติการใช้งาน (7 วันล่าสุด)
+                                </h3>
+                            </div>
+                            <div class="chart-container-small">
+                                <canvas id="activityChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Channel Distribution -->
+                        <div class="dashboard-card channel-card hover-lift">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-share-alt"></i>
+                                    แชทตามช่องทาง
+                                </h3>
+                            </div>
+                            <div class="channel-stats" id="channelStats">
+                                <!-- Channel stats will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Team Activity -->
+                        <div class="dashboard-card team-activity-card hover-lift">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-users"></i>
+                                    ทีมที่ทำงานอยู่
+                                </h3>
+                            </div>
+                            <div class="team-activity-list" id="teamActivityList">
+                                <!-- Team activity will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Assistant Modal -->
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>AI Assistant</h3>
+                <button class="close-btn" id="closeAiModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-suggestions">
+                    <h4>Suggested Responses:</h4>
+                    <div id="aiSuggestionsList">
+                        <!-- AI suggestions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Modal -->
+    <div class="modal" id="templateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Response Templates</h3>
+                <button class="close-btn" id="closeTemplateModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="template-list">
+                    <div class="template-category">
+                        <h4>Greetings</h4>
+                        <div class="template-item" data-template="สวัสดีครับ ยินดีต้อนรับครับ มีอะไรให้ช่วยเหลือไหมครับ?">
+                            <p>สวัสดีครับ ยินดีต้อนรับครับ มีอะไรให้ช่วยเหลือไหมครับ?</p>
+                            <button class="use-template">Use</button>
+                        </div>
+                        <div class="template-item" data-template="สวัสดีครับ ขอบคุณที่ติดต่อมา มีคำถามอะไรไหมครับ?">
+                            <p>สวัสดีครับ ขอบคุณที่ติดต่อมา มีคำถามอะไรไหมครับ?</p>
+                            <button class="use-template">Use</button>
+                        </div>
+                    </div>
+                    <div class="template-category">
+                        <h4>Thank You</h4>
+                        <div class="template-item" data-template="ขอบคุณสำหรับการติดต่อครับ จะติดต่อกลับไปในไม่ช้าครับ">
+                            <p>ขอบคุณสำหรับการติดต่อครับ จะติดต่อกลับไปในไม่ช้าครับ</p>
+                            <button class="use-template">Use</button>
+                        </div>
+                        <div class="template-item" data-template="ขอบคุณมากครับ มีอะไรให้ช่วยเหลือเพิ่มเติมไหมครับ?">
+                            <p>ขอบคุณมากครับ มีอะไรให้ช่วยเหลือเพิ่มเติมไหมครับ?</p>
+                            <button class="use-template">Use</button>
+                        </div>
+                    </div>
+                    <div class="template-category">
+                        <h4>Wait Messages</h4>
+                        <div class="template-item" data-template="กรุณารอสักครู่ครับ กำลังตรวจสอบข้อมูลให้ครับ">
+                            <p>กรุณารอสักครู่ครับ กำลังตรวจสอบข้อมูลให้ครับ</p>
+                            <button class="use-template">Use</button>
+                        </div>
+                        <div class="template-item" data-template="ขออภัยครับ กำลังหาข้อมูลให้ กรุณารอสักครู่ครับ">
+                            <p>ขออภัยครับ กำลังหาข้อมูลให้ กรุณารอสักครู่ครับ</p>
+                            <button class="use-template">Use</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Info Modal -->
+    <div class="modal" id="customerInfoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Customer Information</h3>
+                <button class="close-btn" id="closeCustomerModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="customer-details-form">
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName" value="John Doe" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="customerEmail" value="john.doe@example.com" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="customerPhone" value="+66 123 456 789" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" id="customerCompany" value="ABC Company Ltd." readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Contact</label>
+                        <input type="text" id="lastContact" value="2 hours ago" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Chat History</label>
+                        <div class="chat-history">
+                            <div class="history-item">
+                                <span class="history-date">Today</span>
+                                <span class="history-count">3 conversations</span>
+                            </div>
+                            <div class="history-item">
+                                <span class="history-date">Yesterday</span>
+                                <span class="history-count">1 conversation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Note Modal -->
+    <div class="modal" id="noteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Note</h3>
+                <button class="close-btn" id="closeNoteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="noteForm">
+                    <div class="form-group">
+                        <label for="noteTitle">Note Title</label>
+                        <input type="text" id="noteTitle" name="noteTitle" placeholder="Enter note title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteContent">Note Content</label>
+                        <textarea id="noteContent" name="noteContent" rows="4" placeholder="Enter your note here..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="notePriority">Priority</label>
+                        <select id="notePriority" name="notePriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeModal('noteModal')">Cancel</button>
+                        <button type="submit" class="save-btn">Save Note</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="modal" id="fileUploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload File</h3>
+                <button class="close-btn" id="closeFileModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="file-upload-area" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag and drop files here or click to browse</p>
+                    <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.txt">
+                </div>
+                <div class="file-list" id="fileList">
+                    <!-- Uploaded files will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Data Modal -->
+    <div class="modal" id="customerDataModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>ข้อมูลลูกค้า</h3>
+                <button class="close-btn" id="closeCustomerDataModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="customer-data-container">
+                    <div class="customer-basic-info">
+                        <div class="customer-avatar-large">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="customer-details">
+                            <h4 id="customerName">John Doe</h4>
+                            <p id="customerEmail">john.doe@example.com</p>
+                            <p id="customerPhone">+66 123 456 789</p>
+                            <div class="customer-tags" id="customerTags">
+                                <span class="tag">VIP</span>
+                                <span class="tag">Premium</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-tabs">
+                        <button class="tab-btn active" data-tab="conversations">บทสนทนา</button>
+                        <button class="tab-btn" data-tab="notes">โน็ต</button>
+                        <button class="tab-btn" data-tab="history">ประวัติ</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-panel active" id="conversations-tab">
+                            <div class="conversation-list" id="conversationList">
+                                <!-- Conversations will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="notes-tab">
+                            <div class="notes-container">
+                                <div class="add-note-form">
+                                    <textarea id="newNote" placeholder="เพิ่มโน็ตใหม่..."></textarea>
+                                    <button onclick="addCustomerNote()">เพิ่มโน็ต</button>
+                                </div>
+                                <div class="notes-list" id="notesList">
+                                    <!-- Notes will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="history-tab">
+                            <div class="history-container" id="historyContainer">
+                                <!-- History will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Tags Modal -->
+    <div class="modal" id="customerTagsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>จัดการแท็กลูกค้า</h3>
+                <button class="close-btn" id="closeCustomerTagsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tags-container">
+                    <div class="add-tag-form">
+                        <input type="text" id="newTagName" placeholder="ชื่อแท็กใหม่">
+                        <div class="color-picker-container">
+                            <input type="color" id="colorPicker" value="#9c88ff">
+                            <select id="newTagColor">
+                                <option value="#4a90e2">น้ำเงิน</option>
+                                <option value="#2ed573">เขียว</option>
+                                <option value="#ff4757">แดง</option>
+                                <option value="#ffa502">เหลือง</option>
+                                <option value="#9c88ff" selected>ม่วง</option>
+                            </select>
+                        </div>
+                        <button onclick="addNewTag()" class="add-tag-btn">เพิ่มแท็ก</button>
+                    </div>
+                    <div class="tags-list" id="tagsList">
+                        <!-- Tags will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Notes Modal -->
+    <div class="modal" id="adminNotesModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>บันทึกโน็ตแอดมิน</h3>
+                <button class="close-btn" id="closeAdminNotesModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notes-management">
+                    <div class="add-note-section" id="addNoteSection">
+                        <h4>เพิ่มโน็ตใหม่</h4>
+                        <form id="adminNoteForm">
+                            <input type="text" id="noteTitle" placeholder="หัวข้อโน็ต" required>
+                            <input type="text" id="noteCustomer" placeholder="ชื่อลูกค้า (เช่น Mr.Somchai)" required>
+                            <textarea id="noteContent" placeholder="เนื้อหาโน็ต" rows="4" required></textarea>
+                            <select id="notePriority">
+                                <option value="low">ต่ำ</option>
+                                <option value="medium">ปานกลาง</option>
+                                <option value="high">สูง</option>
+                            </select>
+                            <button type="submit">บันทึกโน็ต</button>
+                        </form>
+                    </div>
+                    <div class="notes-list-section">
+                        <div class="notes-list-header">
+                            <h4>โน็ตทั้งหมด</h4>
+                            <div class="notes-action-buttons">
+                                <button class="action-icon-btn add-btn" onclick="toggleAddNoteSection()" title="เพิ่มโน็ต">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="action-icon-btn delete-btn" onclick="handleBulkDelete()" id="deleteModeBtn" title="เลือกลบ" onmouseenter="if(deleteMode && selectedNotes.length > 0) this.title = 'ลบ ' + selectedNotes.length + ' รายการ'" onmouseleave="if(deleteMode) this.title = selectedNotes.length > 0 ? 'ลบ ' + selectedNotes.length + ' รายการ' : 'เลือกลบ'">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="notes-list" id="adminNotesList">
+                            <!-- Admin notes will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- AI Prompts Modal -->
+    <div class="modal" id="aiPromptsModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Prompt สำหรับ AI</h3>
+                <button class="close-btn" id="closeAiPromptsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="prompts-management">
+                    <div class="add-prompt-section">
+                        <h4>เพิ่ม Prompt ใหม่</h4>
+                        <form id="promptForm">
+                            <input type="text" id="promptName" placeholder="ชื่อ Prompt" required>
+                            <textarea id="promptContent" placeholder="เนื้อหา Prompt" rows="6" required></textarea>
+                            <select id="promptCategory">
+                                <option value="greeting">ทักทาย</option>
+                                <option value="support">สนับสนุน</option>
+                                <option value="sales">ขาย</option>
+                                <option value="complaint">ร้องเรียน</option>
+                                <option value="general">ทั่วไป</option>
+                            </select>
+                            <button type="submit">บันทึก Prompt</button>
+                        </form>
+                    </div>
+                    <div class="prompts-list-section">
+                        <h4>Prompt ทั้งหมด</h4>
+                        <div class="prompts-list" id="promptsList">
+                            <!-- Prompts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conversation Archive Modal -->
+    <div class="modal" id="conversationArchiveModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>ระบบจัดเก็บบทสนทนา</h3>
+                <button class="close-btn" id="closeConversationArchiveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="archive-management">
+                    <div class="archive-filters">
+                        <input type="date" id="archiveDateFrom" placeholder="จากวันที่">
+                        <input type="date" id="archiveDateTo" placeholder="ถึงวันที่">
+                        <select id="archiveStatus">
+                            <option value="">ทุกสถานะ</option>
+                            <option value="resolved">แก้ไขแล้ว</option>
+                            <option value="closed">ปิดแล้ว</option>
+                        </select>
+                        <button onclick="searchArchivedConversations()">ค้นหา</button>
+                    </div>
+                    <div class="archived-conversations" id="archivedConversations">
+                        <!-- Archived conversations will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Modal -->
+    <div class="modal" id="reportsModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>รายงานและสถิติ</h3>
+                <button class="close-btn" id="closeReportsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="reports-dashboard">
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h4>สถิติการแชท</h4>
+                            <div class="report-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">แชททั้งหมด</span>
+                                    <span class="stat-value" id="totalChats">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">แชทใหม่วันนี้</span>
+                                    <span class="stat-value" id="newChatsToday">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">แชทที่แก้ไขแล้ว</span>
+                                    <span class="stat-value" id="resolvedChats">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h4>การตอบสนอง</h4>
+                            <div class="report-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">เวลาตอบเฉลี่ย</span>
+                                    <span class="stat-value" id="avgResponseTime">0 นาที</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">อัตราการตอบ</span>
+                                    <span class="stat-value" id="responseRate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h4>การใช้ AI</h4>
+                            <div class="report-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Token ที่ใช้</span>
+                                    <span class="stat-value" id="tokensUsed">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">การตอบอัตโนมัติ</span>
+                                    <span class="stat-value" id="autoResponses">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>กราฟการใช้งาน</h4>
+                        <div class="chart-placeholder" id="usageChart" style="min-height: 300px; position: relative;">
+                            <p style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--text-muted);">
+                                กำลังโหลดกราฟ...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Permissions Modal -->
+    <div class="modal" id="teamPermissionsModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>ระบบสิทธิ์แบ่งทีม</h3>
+                <button class="close-btn" id="closeTeamPermissionsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="team-permissions-container">
+                    <div class="permissions-header">
+                        <button class="action-btn primary" onclick="openAddTeamModal()">
+                            <i class="fas fa-plus"></i> เพิ่มทีมใหม่
+                        </button>
+                    </div>
+                    <div class="teams-list" id="teamsList">
+                        <!-- Teams will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Team Modal -->
+    <div class="modal" id="addTeamModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เพิ่มทีมใหม่</h3>
+                <button class="close-btn" onclick="closeAddTeamModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTeamForm">
+                    <div class="form-group">
+                        <label for="teamName">ชื่อทีม</label>
+                        <input type="text" id="teamName" name="teamName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamDescription">คำอธิบาย</label>
+                        <textarea id="teamDescription" name="teamDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamMembers">สมาชิกในทีม</label>
+                        <select id="teamMembers" name="teamMembers" multiple>
+                            <!-- Users will be loaded here -->
+                        </select>
+                        <small>กด Ctrl/Cmd ค้างไว้เพื่อเลือกหลายคน</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamPermissions">สิทธิ์การเข้าถึง</label>
+                        <div class="permissions-checkboxes">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="permissions" value="view-chat">
+                                <span class="checkmark"></span> ดูแชท
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="permissions" value="reply-chat">
+                                <span class="checkmark"></span> ตอบแชท
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="permissions" value="manage-tags">
+                                <span class="checkmark"></span> จัดการแท็ก
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="permissions" value="manage-notes">
+                                <span class="checkmark"></span> จัดการโน็ต
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="permissions" value="view-reports">
+                                <span class="checkmark"></span> ดูรายงาน
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="action-btn secondary" onclick="closeAddTeamModal()">ยกเลิก</button>
+                        <button type="submit" class="action-btn primary">บันทึก</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Settings Modal -->
+    <div class="modal" id="notificationSettingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>การตั้งค่าแจ้งเตือน</h3>
+                <button class="close-btn" id="closeNotificationSettingsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-settings">
+                    <div class="setting-group">
+                        <h4>การแจ้งเตือนแชท</h4>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="newChatNotification" checked>
+                            <span class="checkmark"></span> แจ้งเตือนเมื่อมีแชทใหม่
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="urgentChatNotification" checked>
+                            <span class="checkmark"></span> แจ้งเตือนแชทด่วน
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="mentionNotification" checked>
+                            <span class="checkmark"></span> แจ้งเตือนเมื่อถูกกล่าวถึง
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <h4>การแจ้งเตือนระบบ</h4>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="systemNotification" checked>
+                            <span class="checkmark"></span> แจ้งเตือนระบบ
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="updateNotification" checked>
+                            <span class="checkmark"></span> แจ้งเตือนอัปเดต
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <h4>เสียงแจ้งเตือน</h4>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="soundEnabled" checked>
+                            <span class="checkmark"></span> เปิดเสียงแจ้งเตือน
+                        </label>
+                        <select id="notificationSound">
+                            <option value="default">เสียงเริ่มต้น</option>
+                            <option value="chime">เสียงกระดิ่ง</option>
+                            <option value="beep">เสียงบีป</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="action-btn primary" onclick="saveNotificationSettings()">บันทึกการตั้งค่า</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">ยืนยันการดำเนินการ</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">คุณต้องการดำเนินการต่อหรือไม่?</p>
+            </div>
+            <div class="modal-actions confirm-actions">
+                <button class="action-btn secondary" id="confirmCancelBtn">ยกเลิก</button>
+                <button class="action-btn primary" id="confirmOkBtn">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/theme-toggle.js"></script>
+    <script src="../js/keyboard-shortcuts.js"></script>
+    <script src="../js/charts-integration.js"></script>
+    <script src="../js/loading-skeletons.js"></script>
+    <script src="../js/command-palette.js"></script>
+    <script src="../js/ai-sentiment.js"></script>
+    <script src="../js/smart-autocomplete.js"></script>
+    <script src="../js/enhanced-notifications.js"></script>
+    <script src="../js/ai-models-selector.js"></script>
+    <script src="../js/ai-characters.js"></script>
+    <script src="../js/expert-assistants.js"></script>
+    <script src="../js/image-generation.js"></script>
+    <script src="../js/credit-system.js"></script>
+    <script src="../js/quick-replies.js"></script>
+    <script src="../js/sla-management.js"></script>
+    <script src="../js/knowledge-base.js"></script>
+    <script src="../js/priority-queue.js"></script>
+    <script src="../js/translation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // Dashboard functionality
+        let activityChart = null;
+
+        // Update time and date
+        function updateTime() {
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            
+            const timeEl = document.getElementById('currentTime');
+            const dateEl = document.getElementById('currentDate');
+            
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString('th-TH', timeOptions);
+            }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('th-TH', dateOptions);
+            }
+        }
+
+        // Animate number counting
+        function animateNumber(element, target, duration = 2000) {
+            if (!element) return;
+            
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = Math.floor(target).toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            // Simulate data loading
+            setTimeout(() => {
+                // Statistics
+                animateNumber(document.getElementById('totalChatsStat'), 1247);
+                animateNumber(document.getElementById('newChatsStat'), 23);
+                document.getElementById('avgResponseStat').textContent = '3.5 นาที';
+                animateNumber(document.getElementById('aiResponsesStat'), 456);
+                
+                // Inbox badge
+                const inboxBadge = document.getElementById('inboxBadge');
+                if (inboxBadge) {
+                    inboxBadge.textContent = '23';
+                    inboxBadge.style.display = 'flex';
+                }
+
+                // Load recent chats
+                loadRecentChats();
+                
+                // Load channel stats
+                loadChannelStats();
+                
+                // Load team activity
+                loadTeamActivity();
+                
+                // Initialize chart
+                initActivityChart();
+            }, 500);
+        }
+
+        // Load recent chats
+        function loadRecentChats() {
+            const recentChats = [
+                { name: 'Mr.Jenni', time: '2 นาทีที่แล้ว', status: 'new', channel: 'facebook', message: 'สวัสดีครับ ผมสนใจสินค้าของคุณ' },
+                { name: 'Jak', time: '5 นาทีที่แล้ว', status: 'active', channel: 'line', message: 'ขอบคุณสำหรับการตอบกลับ' },
+                { name: 'Panawat Treewanich', time: '10 นาทีที่แล้ว', status: 'active', channel: 'facebook', message: 'มีคำถามเกี่ยวกับการสั่งซื้อ' },
+                { name: 'Mr.Sira', time: '15 นาทีที่แล้ว', status: 'completed', channel: 'line', message: 'ปัญหาถูกแก้ไขแล้ว ขอบคุณครับ' },
+                { name: 'Ms.Wichienwit', time: '20 นาทีที่แล้ว', status: 'new', channel: 'facebook', message: 'ต้องการข้อมูลเพิ่มเติม' }
+            ];
+
+            const container = document.getElementById('recentChatsList');
+            if (!container) return;
+
+            container.innerHTML = '';
+            recentChats.forEach((chat, index) => {
+                const chatItem = document.createElement('div');
+                chatItem.className = 'recent-chat-item';
+                chatItem.style.animationDelay = `${index * 0.1}s`;
+                
+                const statusClass = chat.status === 'new' ? 'new' : chat.status === 'active' ? 'active' : 'completed';
+                const channelIcon = chat.channel === 'facebook' ? 'fab fa-facebook-messenger' : 
+                                   chat.channel === 'line' ? 'fab fa-line' : 'fas fa-comment';
+                
+                chatItem.innerHTML = `
+                    <div class="recent-chat-avatar ${statusClass}">
+                        <i class="${channelIcon}"></i>
+                    </div>
+                    <div class="recent-chat-info">
+                        <div class="recent-chat-name">${chat.name}</div>
+                        <div class="recent-chat-message">${chat.message}</div>
+                    </div>
+                    <div class="recent-chat-time">${chat.time}</div>
+                `;
+                
+                chatItem.onclick = () => {
+                    window.location.href = `chat.html?name=${encodeURIComponent(chat.name)}`;
+                };
+                
+                container.appendChild(chatItem);
+            });
+        }
+
+        // Load channel stats
+        function loadChannelStats() {
+            const channelData = [
+                { name: 'Facebook Messenger', count: 45, percentage: 45, color: '#0084ff', icon: 'fab fa-facebook-messenger' },
+                { name: 'LINE Official', count: 32, percentage: 32, color: '#00c300', icon: 'fab fa-line' },
+                { name: 'Website Chat', count: 18, percentage: 18, color: '#4a90e2', icon: 'fas fa-globe' },
+                { name: 'WhatsApp', count: 5, percentage: 5, color: '#25d366', icon: 'fab fa-whatsapp' }
+            ];
+
+            const container = document.getElementById('channelStats');
+            if (!container) return;
+
+            container.innerHTML = '';
+            channelData.forEach((channel, index) => {
+                const channelItem = document.createElement('div');
+                channelItem.className = 'channel-stat-item';
+                channelItem.style.animationDelay = `${index * 0.1}s`;
+                
+                channelItem.innerHTML = `
+                    <div class="channel-stat-header">
+                        <div class="channel-stat-icon" style="background: ${channel.color}20; color: ${channel.color}">
+                            <i class="${channel.icon}"></i>
+                        </div>
+                        <div class="channel-stat-info">
+                            <div class="channel-stat-name">${channel.name}</div>
+                            <div class="channel-stat-count">${channel.count} แชท</div>
+                        </div>
+                        <div class="channel-stat-percentage">${channel.percentage}%</div>
+                    </div>
+                    <div class="channel-stat-bar">
+                        <div class="channel-stat-progress" style="width: ${channel.percentage}%; background: ${channel.color}"></div>
+                    </div>
+                `;
+                
+                container.appendChild(channelItem);
+            });
+        }
+
+        // Load team activity
+        function loadTeamActivity() {
+            const teamMembers = [
+                { name: 'Admin 1.1', status: 'online', chats: 12, avatar: 'A1' },
+                { name: 'Agent 2.3', status: 'online', chats: 8, avatar: 'A2' },
+                { name: 'Agent 3.5', status: 'away', chats: 5, avatar: 'A3' },
+                { name: 'Agent 4.2', status: 'online', chats: 15, avatar: 'A4' }
+            ];
+
+            const container = document.getElementById('teamActivityList');
+            if (!container) return;
+
+            container.innerHTML = '';
+            teamMembers.forEach((member, index) => {
+                const memberItem = document.createElement('div');
+                memberItem.className = 'team-activity-item';
+                memberItem.style.animationDelay = `${index * 0.1}s`;
+                
+                memberItem.innerHTML = `
+                    <div class="team-member-avatar ${member.status}">
+                        <span>${member.avatar}</span>
+                    </div>
+                    <div class="team-member-info">
+                        <div class="team-member-name">${member.name}</div>
+                        <div class="team-member-status">
+                            <span class="status-dot ${member.status}"></span>
+                            ${member.status === 'online' ? 'ออนไลน์' : 'ไม่อยู่'}
+                        </div>
+                    </div>
+                    <div class="team-member-chats">
+                        <i class="fas fa-comments"></i>
+                        <span>${member.chats}</span>
+                    </div>
+                `;
+                
+                container.appendChild(memberItem);
+            });
+        }
+
+        // Initialize activity chart
+        function initActivityChart() {
+            const ctx = document.getElementById('activityChart');
+            if (!ctx) return;
+
+            const labels = [];
+            const today = new Date();
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('th-TH', { month: 'short', day: 'numeric' }));
+            }
+
+            activityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'จำนวนแชท',
+                        data: [45, 52, 48, 61, 55, 67, 73],
+                        borderColor: '#4a90e2',
+                        backgroundColor: 'rgba(74, 144, 226, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#4a90e2',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize modal close buttons
+        function initializeModalCloseButtons() {
+            // Close buttons for all modals
+            const closeButtons = [
+                'closeAiModal',
+                'closeTemplateModal',
+                'closeCustomerModal',
+                'closeNoteModal',
+                'closeFileModal',
+                'closeCustomerDataModal',
+                'closeCustomerTagsModal',
+                'closeAdminNotesModal',
+                'closeAiPromptsModal',
+                'closeConversationArchiveModal',
+                'closeReportsModal',
+                'closeTeamPermissionsModal',
+                'closeNotificationSettingsModal'
+            ];
+
+            closeButtons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.addEventListener('click', function() {
+                        // Find parent modal
+                        const modal = this.closest('.modal');
+                        if (modal) {
+                            closeModal(modal.id);
+                        }
+                    });
+                }
+            });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadDashboardData();
+            initializeModalCloseButtons();
+            
+            // Add stagger animation to stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+    <style>
+        /* Dashboard Styles */
+        .dashboard-welcome {
+            padding: 2rem;
+            animation: fadeIn 0.6s ease;
+            min-height: 100%;
+            width: 100%;
+        }
+
+        .welcome-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+        }
+
+        .greeting-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+            background: linear-gradient(135deg, #4a90e2 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .welcome-time {
+            text-align: right;
+        }
+
+        .current-time {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+            margin-bottom: 0.25rem;
+        }
+
+        .current-date {
+            font-size: 0.9rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary, #2c2c2c);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease backwards;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card-primary { border-left: 4px solid #4a90e2; }
+        .stat-card-success { border-left: 4px solid #2ed573; }
+        .stat-card-warning { border-left: 4px solid #ffa502; }
+        .stat-card-info { border-left: 4px solid #8b5cf6; }
+
+        .stat-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0.2;
+        }
+
+        .stat-card-primary .stat-icon { background: #4a90e2; color: #fff; }
+        .stat-card-success .stat-icon { background: #2ed573; color: #fff; }
+        .stat-card-warning .stat-icon { background: #ffa502; color: #fff; }
+        .stat-card-info .stat-icon { background: #8b5cf6; color: #fff; }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary, #fff);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .stat-change.positive { color: #2ed573; }
+        .stat-change.negative { color: #ffa502; }
+
+        .stat-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            opacity: 0.3;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        /* Quick Actions */
+        .quick-actions-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary, #fff);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-action-btn {
+            background: var(--bg-secondary, #2c2c2c);
+            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-align: left;
+            width: 100%;
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-primary, #4a90e2);
+        }
+
+        .quick-action-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .inbox-icon { background: rgba(74, 144, 226, 0.2); color: #4a90e2; }
+        .template-icon { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+        .report-icon { background: rgba(46, 213, 115, 0.2); color: #2ed573; }
+        .tag-icon { background: rgba(255, 165, 2, 0.2); color: #ffa502; }
+
+        .quick-action-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .quick-action-title {
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+            font-size: 1rem;
+        }
+
+        .quick-action-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+        }
+
+        .quick-action-badge {
+            background: #ff4757;
+            color: #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dashboard-card {
+            background: var(--bg-secondary, #2c2c2c);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .view-all-link {
+            color: var(--accent-primary, #4a90e2);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-link:hover {
+            gap: 0.5rem;
+        }
+
+        /* Recent Chats */
+        .recent-chats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .recent-chat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--bg-primary, #1a1a1a);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideInRight 0.5s ease backwards;
+        }
+
+        .recent-chat-item:hover {
+            background: var(--bg-secondary, #2c2c2c);
+            transform: translateX(5px);
+        }
+
+        .recent-chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .recent-chat-avatar.new { background: rgba(255, 71, 87, 0.2); color: #ff4757; }
+        .recent-chat-avatar.active { background: rgba(46, 213, 115, 0.2); color: #2ed573; }
+        .recent-chat-avatar.completed { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+
+        .recent-chat-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .recent-chat-name {
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+            margin-bottom: 0.25rem;
+        }
+
+        .recent-chat-message {
+            font-size: 0.85rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recent-chat-time {
+            font-size: 0.8rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.5));
+            white-space: nowrap;
+        }
+
+        /* Chart Container */
+        .chart-container-small {
+            height: 250px;
+            position: relative;
+        }
+
+        /* Channel Stats */
+        .channel-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .channel-stat-item {
+            animation: slideInLeft 0.5s ease backwards;
+        }
+
+        .channel-stat-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .channel-stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .channel-stat-info {
+            flex: 1;
+        }
+
+        .channel-stat-name {
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+            margin-bottom: 0.25rem;
+        }
+
+        .channel-stat-count {
+            font-size: 0.85rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+        }
+
+        .channel-stat-percentage {
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+        }
+
+        .channel-stat-bar {
+            height: 6px;
+            background: var(--bg-primary, #1a1a1a);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .channel-stat-progress {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        /* Team Activity */
+        .team-activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .team-activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--bg-primary, #1a1a1a);
+            animation: slideInRight 0.5s ease backwards;
+        }
+
+        .team-member-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .team-member-avatar.online {
+            background: linear-gradient(135deg, #4a90e2, #8b5cf6);
+        }
+
+        .team-member-avatar.away {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+
+        .team-member-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary, #2c2c2c);
+        }
+
+        .team-member-avatar.online::after {
+            background: #2ed573;
+        }
+
+        .team-member-avatar.away::after {
+            background: #ffa502;
+        }
+
+        .team-member-info {
+            flex: 1;
+        }
+
+        .team-member-name {
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+            margin-bottom: 0.25rem;
+        }
+
+        .team-member-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+        }
+
+        .team-member-chats {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary, #4a90e2);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Smooth scrolling */
+        .main-content-area {
+            scroll-behavior: smooth;
+        }
+
+        /* Ensure content is scrollable */
+        .dashboard-welcome {
+            padding-bottom: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .main-content-area {
+                max-height: calc(100vh - 100px);
+                margin: 0.5rem;
+            }
+
+            .dashboard-welcome {
+                padding: 1rem;
+            }
+        }
+    </style>
+</body>
+</html>

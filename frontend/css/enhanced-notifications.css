@@ -1,0 +1,222 @@
+/* Enhanced Notifications Styles */
+
+.notification-dropdown {
+    max-height: min(70vh, 600px) !important;
+}
+
+.notification-dropdown-header {
+    flex-shrink: 0 !important;
+}
+
+.notification-filters {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.notification-filter-buttons {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.notification-filter-buttons::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.notification-filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.notification-filter-btn:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.notification-filter-btn.active {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+.notification-filter-btn i {
+    font-size: 0.9rem;
+}
+
+.notification-filter-btn .filter-count {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.15rem 0.4rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+.notification-filter-btn.active .filter-count {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.notification-filter-btn:not(.active) .filter-count {
+    background: var(--bg-primary);
+    color: var(--text-muted);
+}
+
+/* Enhanced notification item with channel indicator */
+.notification-item {
+    position: relative;
+}
+
+.notification-item[data-channel] {
+    border-left-width: 3px;
+    border-left-style: solid;
+}
+
+/* Channel badge enhancements */
+.notification-channel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.notification-channel-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.notification-channel-badge i {
+    font-size: 0.85rem;
+}
+
+/* Notification item with channel highlight */
+.notification-item[data-channel="facebook"]:hover {
+    background: rgba(24, 119, 242, 0.05);
+}
+
+.notification-item[data-channel="line"]:hover {
+    background: rgba(0, 195, 0, 0.05);
+}
+
+.notification-item[data-channel="whatsapp"]:hover {
+    background: rgba(37, 211, 102, 0.05);
+}
+
+.notification-item[data-channel="website"]:hover {
+    background: rgba(74, 144, 226, 0.05);
+}
+
+/* Channel icons in filter buttons */
+.notification-filter-btn[data-filter="facebook"] i {
+    color: #1877f2;
+}
+
+.notification-filter-btn[data-filter="line"] i {
+    color: #00c300;
+}
+
+.notification-filter-btn[data-filter="whatsapp"] i {
+    color: #25d366;
+}
+
+.notification-filter-btn[data-filter="website"] i {
+    color: #4a90e2;
+}
+
+.notification-filter-btn.active[data-filter="facebook"] i,
+.notification-filter-btn.active[data-filter="line"] i,
+.notification-filter-btn.active[data-filter="whatsapp"] i,
+.notification-filter-btn.active[data-filter="website"] i {
+    color: white;
+}
+
+/* Empty state */
+.notification-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.notification-empty i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.notification-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .notification-dropdown {
+        width: calc(100vw - 2rem);
+        max-width: 380px;
+        right: 1rem;
+    }
+
+    .notification-filter-buttons {
+        gap: 0.3rem;
+    }
+
+    .notification-filter-btn {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.7rem;
+    }
+
+    .notification-filter-btn span:not(.filter-count) {
+        display: none;
+    }
+
+    .notification-filter-btn .filter-count {
+        margin-left: 0;
+    }
+
+    .notification-list {
+        max-height: calc(60vh - 120px);
+    }
+}
+
+/* Animation for filter change */
+.notification-item.stagger-item {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.notification-item.stagger-item:nth-child(1) { animation-delay: 0.05s; }
+.notification-item.stagger-item:nth-child(2) { animation-delay: 0.1s; }
+.notification-item.stagger-item:nth-child(3) { animation-delay: 0.15s; }
+.notification-item.stagger-item:nth-child(4) { animation-delay: 0.2s; }
+.notification-item.stagger-item:nth-child(5) { animation-delay: 0.25s; }
+

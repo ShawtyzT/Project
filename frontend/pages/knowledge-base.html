@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base - One Chat</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/knowledge-base.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1><a href="dashboard.html" style="text-decoration: none; color: inherit;">One chat</a></h1>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ค้นหา...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="exit-btn" onclick="window.location.href='dashboard.html'" title="กลับ">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="main-content-area">
+                <div id="knowledgeBaseContainer" class="knowledge-base-container">
+                    <!-- Knowledge Base will be rendered here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/knowledge-base.js"></script>
+</body>
+</html>
+

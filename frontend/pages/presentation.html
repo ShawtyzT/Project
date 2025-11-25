@@ -1,0 +1,795 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Chat - Presentation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            color: #333;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .slide-header h1 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .slide-header h2 {
+            font-size: 2rem;
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .unique-feature {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-left: 5px solid #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.3);
+        }
+
+        .unique-feature h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .unique-feature h3 i {
+            color: #fff;
+        }
+
+        .unique-feature p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .stat-item .number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item .label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .check {
+            color: #2ed573;
+            font-size: 1.5rem;
+        }
+
+        .cross {
+            color: #ff4757;
+            font-size: 1.5rem;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 0.75rem 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        ul li i {
+            color: #2ed573;
+            font-size: 1.5rem;
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-large {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="logo-large">💬</div>
+                <h1>One Chat</h1>
+                <h2>ระบบจัดการแชทรวมศูนย์</h2>
+                <p>Centralized Chat Management System</p>
+            </div>
+            <div class="slide-content" style="text-align: center; justify-content: center;">
+                <p style="font-size: 1.5rem; color: #666; margin-top: 2rem;">
+                    ระบบจัดการแชทที่รวมแชทจากหลายช่องทาง<br>
+                    พร้อมระบบ AI ช่วยตอบอัตโนมัติ
+                </p>
+                <div style="margin-top: 3rem;">
+                    <a href="dashboard.html" class="demo-button" target="_blank">
+                        <i class="fas fa-rocket"></i> ดู Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>ภาพรวมโปรเจค</h2>
+            </div>
+            <div class="slide-content">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="number">4+</div>
+                        <div class="label">ช่องทางแชท</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">10+</div>
+                        <div class="label">ฟีเจอร์หลัก</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">6+</div>
+                        <div class="label">ฟีเจอร์พิเศษ</div>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">🎯 เป้าหมาย</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> รวมแชทจากทุกช่องทางไว้ที่เดียว</li>
+                        <li><i class="fas fa-check-circle"></i> ตอบแชทได้เร็วขึ้นด้วย AI</li>
+                        <li><i class="fas fa-check-circle"></i> จัดการทีมและสิทธิ์ได้ง่าย</li>
+                        <li><i class="fas fa-check-circle"></i> วิเคราะห์และรายงานแบบ Real-time</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Core Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>ฟีเจอร์หลัก</h2>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Inbox รวมศูนย์</h3>
+                        <p>รวมแชทจาก Facebook, LINE, WhatsApp, Website Chat ไว้ที่เดียว</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI ตอบอัตโนมัติ</h3>
+                        <p>ระบบ AI ช่วยตอบแชทอัตโนมัติ พร้อม Template และ Prompt Management</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>จัดการทีม</h3>
+                        <p>ระบบสิทธิ์แบ่งทีม จัดการ Admin/Agent ได้อย่างมีประสิทธิภาพ</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>รายงานและสถิติ</h3>
+                        <p>รายงานการตอบแชท การใช้ AI Token และสถิติการใช้งาน</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tags"></i>
+                        <h3>ติดแท็กลูกค้า</h3>
+                        <p>จัดหมวดหมู่ลูกค้าด้วยแท็ก พร้อมบันทึกโน็ตแอดมิน</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-archive"></i>
+                        <h3>จัดเก็บบทสนทนา</h3>
+                        <p>เก็บประวัติการสนทนาทั้งหมด ค้นหาได้ง่าย</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Unique Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>ฟีเจอร์พิเศษที่เว็บอื่นไม่มี</h2>
+                <p style="color: #f5576c; font-weight: 600;">Unique Features - One Chat Only!</p>
+            </div>
+            <div class="slide-content">
+                <div class="unique-feature">
+                    <h3><i class="fas fa-bolt"></i> Quick Replies System</h3>
+                    <p>ระบบข้อความสำเร็จรูปที่เรียกใช้ได้เร็วด้วย Shortcut เช่น กด <strong>/g</strong> เพื่อใช้ข้อความทักทาย ไม่ต้องพิมพ์ซ้ำๆ เรียกใช้ได้ทันทีในทุกหน้า</p>
+                </div>
+                <div class="unique-feature">
+                    <h3><i class="fas fa-clock"></i> SLA Management</h3>
+                    <p>ติดตามเวลาตอบตาม SLA แบบ Real-time พร้อมแจ้งเตือนเมื่อใกล้เกินกำหนด แสดงสถานะด้วยสี (เขียว/เหลือง/แดง) และ Dashboard สถิติ SLA</p>
+                </div>
+                <div class="unique-feature">
+                    <h3><i class="fas fa-book"></i> Knowledge Base</h3>
+                    <p>ฐานความรู้สำหรับค้นหาคำตอบ แทรกข้อความจากฐานความรู้ได้ทันที ค้นหาและกรองตามหมวดหมู่ จัดการบทความได้เอง</p>
+                </div>
+                <div class="unique-feature">
+                    <h3><i class="fas fa-project-diagram"></i> Workflow Automation</h3>
+                    <p>สร้าง Workflow อัตโนมัติแบบ Visual Builder ลากวาง Node เพื่อสร้าง Workflow กำหนดเงื่อนไขและ Action ได้เอง</p>
+                </div>
+                <div class="unique-feature">
+                    <h3><i class="fas fa-keyboard"></i> Command Palette (Cmd+K)</h3>
+                    <p>เปิดทุกอย่างได้ด้วย Command แบบ VS Code/Linear กด Cmd+K เพื่อค้นหาและเปิดฟีเจอร์ต่างๆ ได้ทันที</p>
+                </div>
+                <div class="unique-feature">
+                    <h3><i class="fas fa-smile"></i> AI Sentiment Analysis</h3>
+                    <p>วิเคราะห์อารมณ์ข้อความแบบ Real-time รู้ว่าลูกค้าพอใจหรือไม่พอใจ เพื่อตอบกลับได้เหมาะสม</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Technology Stack -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>เทคโนโลยีที่ใช้</h2>
+            </div>
+            <div class="slide-content">
+                <h3 style="color: #667eea; margin-bottom: 1rem; text-align: center;">Frontend</h3>
+                <div class="tech-stack">
+                    <div class="tech-badge">HTML5</div>
+                    <div class="tech-badge">CSS3</div>
+                    <div class="tech-badge">JavaScript ES6+</div>
+                    <div class="tech-badge">Chart.js</div>
+                    <div class="tech-badge">Font Awesome</div>
+                </div>
+                <h3 style="color: #667eea; margin: 2rem 0 1rem 0; text-align: center;">Backend</h3>
+                <div class="tech-stack">
+                    <div class="tech-badge">Node.js</div>
+                    <div class="tech-badge">Express.js</div>
+                    <div class="tech-badge">Socket.io</div>
+                    <div class="tech-badge">MySQL/MariaDB</div>
+                    <div class="tech-badge">JWT Authentication</div>
+                </div>
+                <h3 style="color: #667eea; margin: 2rem 0 1rem 0; text-align: center;">AI & Integration</h3>
+                <div class="tech-stack">
+                    <div class="tech-badge">OpenAI API</div>
+                    <div class="tech-badge">RESTful API</div>
+                    <div class="tech-badge">Real-time Communication</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Comparison -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>เปรียบเทียบกับเว็บอื่น</h2>
+            </div>
+            <div class="slide-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>ฟีเจอร์</th>
+                            <th>One Chat</th>
+                            <th>เว็บอื่นๆ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Quick Replies (Shortcut)</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-times-circle cross"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SLA Management Real-time</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-times-circle cross"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Knowledge Base Integration</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-times-circle cross"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Workflow Visual Builder</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-times-circle cross"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Command Palette (Cmd+K)</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-times-circle cross"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Sentiment Analysis</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-times-circle cross"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multi-channel Support</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Auto Response</strong></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                            <td><i class="fas fa-check-circle check"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 7: User Experience -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>ประสบการณ์ผู้ใช้</h2>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-moon"></i>
+                        <h3>Dark/Light Mode</h3>
+                        <p>สลับธีมได้ตามต้องการ พร้อม Animation ที่นุ่มนวล</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-keyboard"></i>
+                        <h3>Keyboard Shortcuts</h3>
+                        <p>ใช้งานได้เร็วขึ้นด้วย Keyboard Shortcuts หลากหลาย</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive Design</h3>
+                        <p>ใช้งานได้ทั้ง Desktop, Tablet และ Mobile</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Fast & Smooth</h3>
+                        <p>โหลดเร็ว Animation นุ่มนวล ประสบการณ์ที่ดี</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">✨ UI/UX Features</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Loading Skeletons - แสดงสถานะโหลดที่สวยงาม</li>
+                        <li><i class="fas fa-check-circle"></i> Enhanced Notifications - แจ้งเตือนแบบ Real-time</li>
+                        <li><i class="fas fa-check-circle"></i> Smart Autocomplete - เสนอข้อความอัตโนมัติ</li>
+                        <li><i class="fas fa-check-circle"></i> Command Palette - ค้นหาและเปิดฟีเจอร์ได้เร็ว</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Use Cases -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>กรณีการใช้งาน</h2>
+            </div>
+            <div class="slide-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>🏢 สำหรับธุรกิจ E-commerce</h3>
+                        <p>จัดการแชทลูกค้าจากหลายช่องทาง ตอบคำถามสินค้าได้เร็วขึ้นด้วย Quick Replies และ Knowledge Base</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>🎯 สำหรับทีม Customer Support</h3>
+                        <p>ติดตาม SLA เพื่อตอบแชทให้ทันเวลา ใช้ AI ช่วยตอบคำถามที่ซ้ำๆ และวิเคราะห์อารมณ์ลูกค้า</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>📊 สำหรับผู้จัดการ</h3>
+                        <p>ดูรายงานและสถิติการทำงานของทีม จัดการสิทธิ์และแบ่งงานให้ทีมได้อย่างมีประสิทธิภาพ</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>🤖 สำหรับ Automation</h3>
+                        <p>สร้าง Workflow อัตโนมัติเพื่อจัดการแชทแบบอัตโนมัติ ตั้งเงื่อนไขและ Action ได้เอง</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Benefits -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>ข้อดีและประโยชน์</h2>
+            </div>
+            <div class="slide-content">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>เพิ่มประสิทธิภาพ</h3>
+                        <p>ตอบแชทได้เร็วขึ้น 50% ด้วย Quick Replies และ AI</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3>ประหยัดต้นทุน</h3>
+                        <p>ลดจำนวนพนักงานที่ต้องจ้างด้วย AI Auto Response</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-smile"></i>
+                        <h3>ลูกค้าพึงพอใจ</h3>
+                        <p>ตอบแชทได้เร็วและถูกต้อง ลูกค้าพึงพอใจมากขึ้น</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>วิเคราะห์ข้อมูล</h3>
+                        <p>ดูรายงานและสถิติเพื่อปรับปรุงการทำงาน</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 15px; color: white;">
+                    <h3 style="margin-bottom: 1rem;">📈 ผลลัพธ์ที่คาดหวัง</h3>
+                    <ul style="list-style: disc; padding-left: 2rem;">
+                        <li>ลดเวลาตอบแชทเฉลี่ย 50%</li>
+                        <li>เพิ่มอัตราความพึงพอใจลูกค้า 30%</li>
+                        <li>ลดต้นทุนการดำเนินงาน 40%</li>
+                        <li>เพิ่มประสิทธิภาพทีม 60%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Demo & Q&A -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Demo & Q&A</h2>
+            </div>
+            <div class="slide-content" style="text-align: center; justify-content: center;">
+                <div style="font-size: 5rem; margin-bottom: 2rem;">🚀</div>
+                <h2 style="color: #667eea; margin-bottom: 1rem;">พร้อมใช้งานแล้ว!</h2>
+                <p style="font-size: 1.3rem; color: #666; margin-bottom: 2rem;">
+                    ระบบ One Chat พร้อมให้คุณใช้งานได้ทันที<br>
+                    พร้อมฟีเจอร์ครบครันและใช้งานง่าย
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="dashboard.html" class="demo-button" target="_blank">
+                        <i class="fas fa-desktop"></i> ดู Dashboard
+                    </a>
+                    <a href="inbox.html" class="demo-button" target="_blank">
+                        <i class="fas fa-inbox"></i> ดู Inbox
+                    </a>
+                    <a href="chat.html" class="demo-button" target="_blank">
+                        <i class="fas fa-comments"></i> ดู Chat
+                    </a>
+                </div>
+                <div style="margin-top: 3rem; padding: 2rem; background: rgba(102, 126, 234, 0.1); border-radius: 15px;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">❓ มีคำถาม?</h3>
+                    <p style="font-size: 1.1rem; color: #666;">
+                        พร้อมตอบคำถามและรับฟังข้อเสนอแนะ
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i> ก่อนหน้า
+            </button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+                ถัดไป <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= totalSlides) index = totalSlides - 1;
+            
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            currentSlideIndex = index;
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlideIndex + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Home') showSlide(0);
+            if (e.key === 'End') showSlide(totalSlides - 1);
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Auto-advance (optional - comment out if not needed)
+        // setInterval(() => {
+        //     if (currentSlideIndex < totalSlides - 1) {
+        //         changeSlide(1);
+        //     }
+        // }, 120000); // 2 minutes per slide for 20 minutes total
+    </script>
+</body>
+</html>
+
